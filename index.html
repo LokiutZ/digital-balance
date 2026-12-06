@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Balance · Equilibrio Digital</title>
+<meta name="description" content="Recurso educativo multimedia sobre bienestar digital para estudiantes universitarios. Educational multimedia resource on digital well-being for university students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink2:#2b3a5c; --paper:#f7f3ea; --card:#fffdf8; --line:#e4dccb; --muted:#5b6475;
+  --m1:#2a9d8f; --m2:#d98e1f; --m3:#3a86c8; --m4:#e76f51; --m5:#8e6cc9;
+  --mc:var(--m1);
+  --radius:18px; --shadow:0 2px 0 rgba(20,33,61,.06),0 10px 30px -12px rgba(20,33,61,.18);
+  --fh:'Fraunces',Georgia,serif; --fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mc);outline-offset:3px;border-radius:6px}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--fb);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+.spacer{flex:1}
+.btn-ghost{background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;padding:7px 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* Drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(20,33,61,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--card);z-index:70;transform:translateX(100%);transition:.3s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:22px;border-left:1px solid var(--line)}
+body.menu-open .drawer{transform:none}
+body.menu-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer h2{font-family:var(--fh);font-size:22px;margin:4px 0 14px}
+.drawer .close{float:right;background:none;border:0;font-size:26px;line-height:1;color:var(--ink)}
+.dmod{border-top:1px solid var(--line);padding:12px 0}
+.dmod b{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dmod a{display:block;text-decoration:none;padding:6px 0 6px 18px;color:var(--ink2)}
+.dmod a:hover,.dmod a.cur{color:var(--ink);font-weight:700}
+.dlinks a{display:block;padding:8px 0;font-weight:700;text-decoration:none}
+
+/* Generic */
+main{min-height:70vh}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mc)}
+h1,h2,h3{font-family:var(--fh);line-height:1.15;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:20px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--mc)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* Home */
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--m1)}
+.hero p{max-width:560px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.mood{padding:24px;margin:10px 0 40px}
+.mood-opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:500;color:var(--ink);transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mood-out{margin-top:16px;padding:14px 18px;border-radius:12px;background:#eef6f4;display:none}
+.mood-out.show{display:block;animation:fade .3s}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:22px 0 60px}
+.modcard{padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.modcard .num{font-family:var(--fh);font-size:64px;line-height:1;position:absolute;right:18px;top:10px;opacity:.13;font-weight:700}
+.modcard h3{margin:8px 0 6px;padding-right:58px}
+.modcard p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.modcard .subs{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.modcard .subs a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:10px 14px;border-radius:12px;background:var(--paper);font-weight:500;font-size:15px;border:1px solid transparent}
+.modcard .subs a:hover{border-color:var(--mc)}
+.modcard .bar{height:6px;border-radius:6px;background:var(--mc);width:46px}
+.done-tick{font-size:12px;font-weight:700;color:var(--mc)}
+
+/* Page */
+.crumbs{font-size:14px;color:var(--muted);padding:22px 0 0}
+.crumbs a{text-decoration:none;font-weight:500}
+.crumbs a:hover{text-decoration:underline}
+.phead{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:18px 0 34px}
+.phead h1{font-size:clamp(32px,4.4vw,50px);margin:8px 0 14px}
+.art{border-radius:24px;overflow:hidden}
+.pgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:start}
+.prose p{margin:0 0 16px}
+.keys{padding:22px 24px;border-left:6px solid var(--mc)}
+.keys h3{font-size:18px;margin-bottom:10px}
+.keys ul{margin:0;padding-left:20px}
+.keys li{margin:0 0 8px}
+.fact{margin-top:18px;padding:20px 22px;border-radius:var(--radius);background:var(--ink);color:var(--paper)}
+.fact .eyebrow{color:#f6c86b}
+.fact p{margin:8px 0 0;font-size:16px}
+.fact cite{display:block;margin-top:10px;font-style:normal;font-size:13px;opacity:.75}
+.activity{margin:34px 0;padding:28px}
+.activity-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--mc);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 18px}
+.sources{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:6px}
+.sources a{font-weight:700}
+.pnav{display:flex;justify-content:space-between;gap:16px;margin:30px 0 60px;flex-wrap:wrap}
+.pnav a{flex:1;min-width:220px;text-decoration:none;padding:16px 20px}
+.pnav a:hover{border-color:var(--ink)}
+.pnav small{display:block;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pnav .next{text-align:right}
+.complete{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:15px}
+.complete input{width:20px;height:20px;accent-color:var(--mc)}
+
+/* Widgets */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;background:none;border:0;padding:0;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.flip-f{background:var(--paper);border:1.5px solid var(--line);justify-content:space-between}
+.flip-f .ic{font-size:34px}
+.flip-f b{font-family:var(--fh);font-size:20px}
+.flip-f span{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.flip-b{background:var(--mc);color:#fff;transform:rotateY(180deg);font-size:15px;justify-content:center}
+.checks{display:grid;gap:10px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--mc);flex:none}
+.check:has(input:checked){border-color:var(--mc);background:#fff}
+.result{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--paper);border:1.5px solid var(--mc)}
+.meter{height:12px;background:var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:var(--mc);transition:width .35s}
+.matrix-task{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--paper)}
+.matrix-task .opts{display:flex;flex-wrap:wrap;gap:6px}
+.matrix-task .opts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;color:var(--ink)}
+.matrix-task .opts button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.matrix-task.ok{border-color:#2a9d8f}
+.matrix-task.bad{border-color:#e76f51}
+.fb{font-size:13.5px;width:100%;color:var(--muted)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;font-size:13.5px}
+.quad div{padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.quad b{display:block;font-size:14px}
+.pomo{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{transform:rotate(-90deg)}
+.ring .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fh);font-size:44px;font-weight:700}
+.ring .time small{font-family:var(--fb);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--mc);height:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--paper);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--fh);font-size:30px;color:var(--mc)}
+.stat span{font-size:13px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.field input{font:inherit;font-weight:500;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--mc);outline:none}
+.pw-row{display:flex;gap:8px}
+.pw-row input{flex:1}
+.mini{font-size:13px;color:var(--muted)}
+.phish{padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+.phish .meta{font-size:13px;color:var(--muted);font-weight:700}
+.phish .msg{margin:6px 0 12px;font-size:15.5px}
+.phish.ok{border-color:#2a9d8f;background:#f0faf8}
+.phish.bad{border-color:#e76f51;background:#fdf2ee}
+.quiz-q{margin-bottom:20px}
+.quiz-q p{font-weight:700;margin:0 0 10px}
+.quiz-q .opts{display:grid;gap:8px}
+.quiz-q .opts button{text-align:left;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.quiz-q .opts button:hover:not(:disabled){border-color:var(--ink)}
+.quiz-q .opts button.right{border-color:#2a9d8f;background:#e6f5f2}
+.quiz-q .opts button.wrong{border-color:#e76f51;background:#fbe9e3}
+.quiz-q .opts button:disabled{cursor:default}
+.progress{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:6px 0 16px}
+.progress i{display:block;height:100%;background:var(--mc);width:0;transition:width .3s}
+.eyebreak{margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--paper);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.eyebreak .cd{font-family:var(--fh);font-size:32px;font-weight:700;color:var(--mc);min-width:64px}
+
+/* Credits */
+.acc{border-top:1px solid var(--line)}
+.acc button{width:100%;text-align:left;background:none;border:0;padding:18px 4px;display:flex;justify-content:space-between;align-items:center;font-family:var(--fh);font-size:20px;color:var(--ink)}
+.acc button span{font-family:var(--fb);font-size:22px;transition:transform .2s}
+.acc button[aria-expanded="true"] span{transform:rotate(45deg)}
+.acc .panel{display:none;padding:0 4px 18px}
+.acc button[aria-expanded="true"] + .panel{display:block}
+.ref{padding-left:2.2em;text-indent:-2.2em;margin:0 0 12px;font-size:15.5px;word-break:break-word}
+.ref a{color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{font-weight:700;color:var(--ink)}
+
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-enter{animation:fade .35s ease}
+
+@media (max-width:860px){
+  .hero,.phead,.pgrid{grid-template-columns:1fr}
+  .hero{padding-top:34px}
+  .phead .art{order:-1;max-width:420px}
+  .pomo{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .pomo .row{justify-content:center}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .quad{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .brand small{display:none}
+  .top .wrap{gap:8px}
+  .btn-ghost .lbl{display:none}
+  .stats{grid-template-columns:1fr}
+  .activity{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#/" class="brand" aria-label="Digital Balance">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#14213d"/><path d="M9 24h22" stroke="#f7f3ea" stroke-width="2.4" stroke-linecap="round"/><path d="M20 10v14" stroke="#f7f3ea" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="4" fill="#2a9d8f"/><rect x="24" y="13" width="8" height="8" rx="2" fill="#e76f51"/></svg>
+      <span>Digital Balance<small id="brandSub"></small></span>
+    </a>
+    <div class="spacer"></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es" aria-pressed="true">ES</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="btn-ghost" id="menuBtn" aria-controls="drawer" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="lbl" id="menuLbl"></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<nav class="drawer" id="drawer" aria-label="Menú"></nav>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <span id="footTxt"></span>
+    <span><a href="#/creditos" id="footCredits"></a></span>
+  </div>
+</footer>
+
+<script>
+/* ============ Utilidades ============ */
+const store={
+  get(k,d){try{const v=localStorage.getItem('db_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('db_'+k,JSON.stringify(v))}catch(e){}}
+};
+const state={lang:store.get('lang','es')};
+const t=o=>(o&&typeof o==='object'&&'es' in o)?o[state.lang]:o;
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ Interfaz ============ */
+const UI={
+  sub:{es:'Equilibrio digital',en:'Digital well-being'},
+  menu:{es:'Módulos',en:'Modules'},
+  home:{es:'Inicio',en:'Home'},
+  credits:{es:'Créditos y referencias',en:'Credits and references'},
+  module:{es:'Módulo',en:'Module'},
+  start:{es:'Comenzar el recorrido',en:'Start exploring'},
+  howto:{es:'Cómo usar este recurso',en:'How to use this resource'},
+  keyIdeas:{es:'Ideas clave',en:'Key ideas'},
+  didYouKnow:{es:'¿Sabías que…?',en:'Did you know…?'},
+  activity:{es:'Actividad interactiva',en:'Interactive activity'},
+  sources:{es:'Fuentes de esta sección',en:'Sources for this section'},
+  seeAll:{es:'ver todas las referencias',en:'see all references'},
+  prev:{es:'Anterior',en:'Previous'},
+  next:{es:'Siguiente',en:'Next'},
+  markDone:{es:'Marcar esta sección como completada',en:'Mark this section as completed'},
+  done:{es:'✓ Completada',en:'✓ Completed'},
+  footer:{es:'© 2026 Johan Steven Sánchez Gómez · Ingeniería Multimedia · UNAD',en:'© 2026 Johan Steven Sánchez Gómez · Multimedia Engineering · UNAD'},
+  progress:{es:'Tu progreso',en:'Your progress'},
+  sections:{es:'secciones completadas',en:'sections completed'}
+};
+
+/* ============ Referencias (APA 7) ============ */
+const REFS={
+  aao:'American Academy of Ophthalmology. (s.f.). <i>Computers, digital devices and eye strain</i>. <a href="https://www.aao.org/eye-health/tips-prevention/computer-usage" target="_blank" rel="noopener">https://www.aao.org/eye-health/tips-prevention/computer-usage</a>',
+  chang:'Chang, A.-M., Aeschbach, D., Duffy, J. F., y Czeisler, C. A. (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. <i>Proceedings of the National Academy of Sciences, 112</i>(4), 1232–1237. <a href="https://doi.org/10.1073/pnas.1418490112" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.1418490112</a>',
+  cirillo:'Cirillo, F. (2018). <i>The Pomodoro Technique: The acclaimed time-management system that has transformed how we work</i>. Currency.',
+  cisaPw:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Use strong passwords</i>. <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/use-strong-passwords</a>',
+  cisaMfa:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Turn on multifactor authentication</i>. <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/turn-mfa</a>',
+  cisaPh:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Recognize and report phishing</i>. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/recognize-and-report-phishing</a>',
+  covey:'Covey, S. R. (1989). <i>The 7 habits of highly effective people</i>. Free Press.',
+  duhigg:'Duhigg, C. (2012). <i>The power of habit: Why we do what we do in life and business</i>. Random House.',
+  gollwitzer:'Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <i>American Psychologist, 54</i>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.54.7.493</a>',
+  nist:'Grassi, P. A., Fenton, J. L., Newton, E. M., Perlner, R. A., Regenscheid, A. R., Burr, W. E., Richer, J. P., Lefkovitz, N. B., Danker, J. M., Choong, Y.-Y., Greene, K. K., y Theofanos, M. F. (2017). <i>Digital identity guidelines: Authentication and lifecycle management</i> (NIST Special Publication 800-63B). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-63b" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-63b</a>',
+  hunt:'Hunt, M. G., Marx, R., Lipson, C., y Young, J. (2018). No more FOMO: Limiting social media decreases loneliness and depression. <i>Journal of Social and Clinical Psychology, 37</i>(10), 751–768. <a href="https://doi.org/10.1521/jscp.2018.37.10.751" target="_blank" rel="noopener">https://doi.org/10.1521/jscp.2018.37.10.751</a>',
+  mark:'Mark, G., Gudith, D., y Klocke, U. (2008). The cost of interrupted work: More speed and stress. En <i>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</i> (pp. 107–110). ACM. <a href="https://doi.org/10.1145/1357054.1357072" target="_blank" rel="noopener">https://doi.org/10.1145/1357054.1357072</a>',
+  steel:'Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <i>Psychological Bulletin, 133</i>(1), 65–94. <a href="https://doi.org/10.1037/0033-2909.133.1.65" target="_blank" rel="noopener">https://doi.org/10.1037/0033-2909.133.1.65</a>',
+  ward:'Ward, A. F., Duke, K., Gneezy, A., y Bos, M. W. (2017). Brain drain: The mere presence of one’s own smartphone reduces available cognitive capacity. <i>Journal of the Association for Consumer Research, 2</i>(2), 140–154. <a href="https://doi.org/10.1086/691462" target="_blank" rel="noopener">https://doi.org/10.1086/691462</a>',
+  watson:'Watson, N. F., Badr, M. S., Belenky, G., Bliwise, D. L., Buxton, O. M., Buysse, D., Dinges, D. F., Gangwisch, J., Grandner, M. A., Kushida, C., Malhotra, R. K., Martin, J. L., Patel, S. R., Quan, S. F., y Tasali, E. (2015). Recommended amount of sleep for a healthy adult: A joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society. <i>Sleep, 38</i>(6), 843–844. <a href="https://doi.org/10.5665/sleep.4716" target="_blank" rel="noopener">https://doi.org/10.5665/sleep.4716</a>',
+  who:'World Health Organization. (2020). <i>WHO guidelines on physical activity and sedentary behaviour</i>. <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">https://www.who.int/publications/i/item/9789240015128</a>'
+};
+const REF_SHORT={aao:'American Academy of Ophthalmology (s.f.)',chang:'Chang et al. (2015)',cirillo:'Cirillo (2018)',cisaPw:'CISA (s.f.-a)',cisaMfa:'CISA (s.f.-b)',cisaPh:'CISA (s.f.-c)',covey:'Covey (1989)',duhigg:'Duhigg (2012)',gollwitzer:'Gollwitzer (1999)',nist:'Grassi et al. (2017)',hunt:'Hunt et al. (2018)',mark:'Mark et al. (2008)',steel:'Steel (2007)',ward:'Ward et al. (2017)',watson:'Watson et al. (2015)',who:'World Health Organization (2020)'};
+
+/* ============ Módulos ============ */
+const MODS=[
+  {c:'--m1',ic:'🌱',title:{es:'Bienestar digital',en:'Digital Well-being'},desc:{es:'Qué significa tener una relación sana con la tecnología y cómo reconocer tus hábitos.',en:'What a healthy relationship with technology means and how to recognize your habits.'}},
+  {c:'--m2',ic:'⏳',title:{es:'Gestión del tiempo',en:'Time Management'},desc:{es:'Herramientas para planear el día y vencer la procrastinación.',en:'Tools to plan your day and beat procrastination.'}},
+  {c:'--m3',ic:'👁️',title:{es:'Hábitos tecnológicos saludables',en:'Healthy Technology Habits'},desc:{es:'Tiempo en pantalla, pausas activas y descanso.',en:'Screen time, active breaks and rest.'}},
+  {c:'--m4',ic:'🔐',title:{es:'Ciberseguridad',en:'Cybersecurity'},desc:{es:'Contraseñas seguras y cómo detectar phishing y estafas.',en:'Strong passwords and how to spot phishing and scams.'}},
+  {c:'--m5',ic:'🤝',title:{es:'Equilibrio mental y social',en:'Mental and Social Balance'},desc:{es:'Uso consciente de redes sociales y momentos de desconexión.',en:'Mindful social media use and moments of disconnection.'}}
+];
+
+/* ============ Páginas (subsecciones) ============ */
+const PAGES=[
+/* 1.1 */
+{id:'1-1',mod:0,art:'balance',widget:'flips',refs:['ward','who'],
+ title:{es:'Comprender el bienestar digital',en:'Understanding Digital Well-being'},
+ lead:{es:'El bienestar digital es la capacidad de usar la tecnología de manera que apoye tus metas, tu salud y tus relaciones, en lugar de controlarlas.',en:'Digital well-being is the ability to use technology in ways that support your goals, health and relationships instead of controlling them.'},
+ body:[
+  {es:'La tecnología no es buena ni mala por sí misma: lo que importa es cómo, cuándo y para qué la usamos. Para un estudiante universitario, el celular y el computador son herramientas de estudio, trabajo y comunicación, pero también pueden convertirse en una fuente constante de distracción, cansancio visual y estrés.',en:'Technology is neither good nor bad in itself: what matters is how, when and why we use it. For a university student, phones and computers are tools for studying, working and communicating, but they can also become a constant source of distraction, eye strain and stress.'},
+  {es:'Hablar de bienestar digital no significa dejar de usar dispositivos. Significa tomar decisiones conscientes: elegir qué aplicaciones merecen tu atención, poner límites cuando los necesitas y notar cómo te sientes después de pasar tiempo frente a una pantalla.',en:'Digital well-being does not mean giving up devices. It means making conscious decisions: choosing which apps deserve your attention, setting limits when you need them and noticing how you feel after time in front of a screen.'},
+  {es:'En este recurso trabajaremos cuatro dimensiones que se afectan entre sí: tu atención, tu salud física, tus relaciones y tu seguridad en línea. Cuando una se descuida, las demás suelen resentirse.',en:'In this resource we work on four dimensions that affect each other: your attention, your physical health, your relationships and your online safety. When one is neglected, the others usually suffer.'}
+ ],
+ keys:[
+  {es:'La meta no es usar menos tecnología, sino usarla mejor.',en:'The goal is not to use less technology, but to use it better.'},
+  {es:'Tu atención es limitada: cada notificación compite por ella.',en:'Your attention is limited: every notification competes for it.'},
+  {es:'El cuerpo también participa: postura, ojos, sueño y movimiento.',en:'Your body is involved too: posture, eyes, sleep and movement.'}
+ ],
+ fact:{es:'En un estudio con más de 500 participantes, quienes tenían su celular sobre el escritorio, incluso en silencio y boca abajo, obtuvieron peores resultados en pruebas de memoria de trabajo que quienes lo dejaron en otra habitación.',en:'In a study with more than 500 participants, those who had their phone on the desk, even silenced and face down, performed worse on working-memory tests than those who left it in another room.',cite:'ward'},
+ hint:{es:'Toca cada tarjeta para descubrir qué significa cada dimensión del bienestar digital.',en:'Tap each card to discover what each dimension of digital well-being means.'}
+},
+/* 1.2 */
+{id:'1-2',mod:0,art:'habits',widget:'habits',refs:['duhigg','mark'],
+ title:{es:'Hábitos digitales',en:'Digital Habits'},
+ lead:{es:'Muchos de nuestros hábitos digitales son automáticos: los repetimos sin pensarlo. Reconocerlos es el primer paso para cambiarlos.',en:'Many of our digital habits are automatic: we repeat them without thinking. Recognizing them is the first step to changing them.'},
+ body:[
+  {es:'Un hábito funciona como un ciclo de tres partes: una señal, una rutina y una recompensa. Una notificación (señal) te lleva a abrir la aplicación (rutina) y encuentras algo nuevo (recompensa). Por eso es tan fácil revisar el celular “solo un momento” y terminar media hora después.',en:'A habit works as a three-part loop: a cue, a routine and a reward. A notification (cue) leads you to open the app (routine) and you find something new (reward). That is why it is so easy to check your phone “just for a second” and end up there half an hour later.'},
+  {es:'Cambiar un hábito suele funcionar mejor cuando se actúa sobre la señal: silenciar notificaciones que no son importantes, mover las aplicaciones que más te distraen fuera de la pantalla principal o dejar el teléfono en otro lugar mientras estudias.',en:'Changing a habit usually works better when you act on the cue: muting notifications that are not important, moving your most distracting apps off the home screen, or leaving your phone somewhere else while you study.'},
+  {es:'Las interrupciones también tienen un costo: aunque parezca que solo pierdes unos segundos, volver a concentrarte exige esfuerzo y aumenta la sensación de presión.',en:'Interruptions also have a cost: even if it seems you only lose a few seconds, getting back into focus takes effort and increases the feeling of pressure.'}
+ ],
+ keys:[
+  {es:'Identifica la señal que dispara el hábito.',en:'Identify the cue that triggers the habit.'},
+  {es:'Cambia el entorno antes de intentar cambiar tu fuerza de voluntad.',en:'Change your environment before trying to change your willpower.'},
+  {es:'Empieza por un solo hábito a la vez.',en:'Start with one habit at a time.'}
+ ],
+ fact:{es:'En un experimento sobre trabajo interrumpido, las personas compensaron las interrupciones trabajando más rápido, pero reportaron más estrés, frustración y presión de tiempo.',en:'In an experiment on interrupted work, people compensated for interruptions by working faster, but reported more stress, frustration and time pressure.',cite:'mark'},
+ hint:{es:'Marca los hábitos que reconoces en tu día a día. Al final verás un diagnóstico y recomendaciones.',en:'Check the habits you recognize in your daily life. You will see a diagnosis and recommendations at the end.'}
+},
+/* 2.1 */
+{id:'2-1',mod:1,art:'calendar',widget:'matrix',refs:['covey','gollwitzer'],
+ title:{es:'Planear tu día',en:'Planning Your Day'},
+ lead:{es:'Planear no es llenar cada minuto de la agenda, sino decidir con anticipación qué es realmente importante.',en:'Planning is not about filling every minute of your schedule, but deciding in advance what really matters.'},
+ body:[
+  {es:'Una herramienta clásica es la matriz de Eisenhower, popularizada por Stephen Covey. Clasifica las tareas según dos preguntas: ¿es urgente? y ¿es importante? Lo urgente exige atención inmediata; lo importante te acerca a tus metas. El problema es que lo urgente suele robarle tiempo a lo importante.',en:'A classic tool is the Eisenhower matrix, popularized by Stephen Covey. It classifies tasks with two questions: is it urgent? and is it important? Urgent things demand immediate attention; important things move you closer to your goals. The problem is that urgent tasks often steal time from important ones.'},
+  {es:'Otra estrategia sencilla es reservar bloques de tiempo en el calendario para estudiar, descansar y usar redes sociales, en lugar de dejar que todo ocurra al mismo tiempo.',en:'Another simple strategy is to block time in your calendar for studying, resting and using social media, instead of letting everything happen at once.'},
+  {es:'También ayuda escribir planes del tipo “si… entonces…”: “Si son las 7:00 p. m., entonces abro el documento del trabajo y apago las notificaciones”. Este tipo de plan se conoce como intención de implementación.',en:'It also helps to write “if… then…” plans: “If it is 7:00 p.m., then I open my assignment and turn off notifications.” This kind of plan is known as an implementation intention.'}
+ ],
+ keys:[
+  {es:'Importante ≠ urgente: dedica tiempo fijo a lo importante.',en:'Important ≠ urgent: set fixed time for what matters.'},
+  {es:'Bloquea tiempo en tu calendario como si fuera una cita.',en:'Block time in your calendar as if it were an appointment.'},
+  {es:'Usa planes “si… entonces…” para empezar sin pensarlo tanto.',en:'Use “if… then…” plans to start without overthinking.'}
+ ],
+ fact:{es:'Una revisión de investigaciones sobre intenciones de implementación encontró que formular planes concretos del tipo “si… entonces…” aumenta la probabilidad de cumplir lo que nos proponemos.',en:'A review of research on implementation intentions found that making concrete “if… then…” plans increases the likelihood of following through on goals.',cite:'gollwitzer'},
+ hint:{es:'Clasifica cada tarea en el cuadrante que creas correcto. Recibirás retroalimentación inmediata.',en:'Sort each task into the quadrant you think is right. You will get instant feedback.'}
+},
+/* 2.2 */
+{id:'2-2',mod:1,art:'timer',widget:'pomodoro',refs:['steel','cirillo'],
+ title:{es:'Evitar la procrastinación',en:'Avoiding Procrastination'},
+ lead:{es:'Procrastinar no es simple pereza: muchas veces es una forma de evitar emociones incómodas como el aburrimiento, la duda o el miedo a hacerlo mal.',en:'Procrastination is not simply laziness: it is often a way of avoiding uncomfortable feelings like boredom, doubt or fear of doing it wrong.'},
+ body:[
+  {es:'Las investigaciones muestran que postergamos más cuando la tarea nos resulta desagradable, cuando la recompensa está lejos y cuando somos más impulsivos. El celular hace todo más fácil: siempre hay algo más entretenido a un toque de distancia.',en:'Research shows we procrastinate more when a task feels unpleasant, when the reward is far away and when we are more impulsive. Phones make it even easier: there is always something more entertaining just one tap away.'},
+  {es:'Una estrategia práctica es reducir el tamaño de la tarea: en lugar de “hacer el trabajo final”, define “escribir el título y la introducción”. Empezar es la parte más difícil; una vez en marcha, continuar cuesta menos.',en:'A practical strategy is to shrink the task: instead of “do the final project,” define “write the title and introduction.” Starting is the hardest part; once you are moving, continuing is easier.'},
+  {es:'La técnica Pomodoro, creada por Francesco Cirillo, divide el trabajo en bloques de 25 minutos de concentración seguidos de 5 minutos de descanso. Después de cuatro bloques se toma un descanso más largo.',en:'The Pomodoro Technique, created by Francesco Cirillo, splits work into 25-minute focus blocks followed by 5-minute breaks. After four blocks, you take a longer break.'}
+ ],
+ keys:[
+  {es:'Divide las tareas grandes en pasos pequeños y concretos.',en:'Break big tasks into small, concrete steps.'},
+  {es:'Comprométete solo con empezar: 5 minutos bastan.',en:'Commit only to starting: 5 minutes is enough.'},
+  {es:'Aleja el celular durante los bloques de concentración.',en:'Keep your phone away during focus blocks.'}
+ ],
+ fact:{es:'Un metaanálisis sobre procrastinación estimó que entre el 80 % y el 95 % de los estudiantes universitarios procrastinan, y que es más frecuente ante tareas percibidas como desagradables.',en:'A meta-analysis on procrastination estimated that 80% to 95% of college students procrastinate, and that it is more common with tasks perceived as unpleasant.',cite:'steel'},
+ hint:{es:'Prueba el temporizador Pomodoro. Puedes usarlo ahora mismo para estudiar.',en:'Try the Pomodoro timer. You can use it right now to study.'}
+},
+/* 3.1 */
+{id:'3-1',mod:2,art:'screen',widget:'slider',refs:['who'],
+ title:{es:'Tiempo en pantalla',en:'Screen Time'},
+ lead:{es:'No todas las horas frente a la pantalla son iguales: estudiar, crear y conversar no es lo mismo que deslizar sin rumbo.',en:'Not all screen hours are equal: studying, creating and talking is not the same as scrolling aimlessly.'},
+ body:[
+  {es:'Una forma útil de pensar el tiempo en pantalla es distinguir entre uso activo (escribir, programar, diseñar, aprender, hablar con alguien) y uso pasivo (consumir contenido sin un propósito claro). El uso pasivo es el que más fácilmente se extiende sin que lo notemos.',en:'A useful way to think about screen time is to distinguish between active use (writing, coding, designing, learning, talking with someone) and passive use (consuming content without a clear purpose). Passive use is the kind that most easily grows without us noticing.'},
+  {es:'Tu teléfono probablemente ya mide cuánto lo usas: en Android se llama “Bienestar digital” y en iPhone “Tiempo en pantalla”. Revisar ese reporte una vez por semana es una manera honesta de conocer tus patrones.',en:'Your phone probably already measures your usage: on Android it is called “Digital Wellbeing” and on iPhone “Screen Time.” Checking that report once a week is an honest way to know your patterns.'},
+  {es:'Además, pasar muchas horas sentado tiene efectos en la salud. La Organización Mundial de la Salud recomienda a los adultos limitar el tiempo sedentario y realizar entre 150 y 300 minutos de actividad física moderada a la semana.',en:'Also, spending many hours sitting affects your health. The World Health Organization recommends that adults limit sedentary time and do 150 to 300 minutes of moderate physical activity per week.'}
+ ],
+ keys:[
+  {es:'Diferencia el uso activo del uso pasivo.',en:'Tell active use apart from passive use.'},
+  {es:'Revisa tu reporte semanal de tiempo en pantalla.',en:'Check your weekly screen-time report.'},
+  {es:'Compensa el tiempo sentado con movimiento.',en:'Balance sitting time with movement.'}
+ ],
+ fact:{es:'Las guías de la OMS de 2020 señalan que reemplazar tiempo sedentario por actividad física de cualquier intensidad, incluso ligera, trae beneficios para la salud.',en:'The 2020 WHO guidelines state that replacing sedentary time with physical activity of any intensity, even light, provides health benefits.',cite:'who'},
+ hint:{es:'Mueve el control para indicar cuántas horas al día usas pantallas por ocio (sin contar estudio o trabajo).',en:'Move the slider to show how many hours a day you use screens for leisure (not counting study or work).'}
+},
+/* 3.2 */
+{id:'3-2',mod:2,art:'rest',widget:'sleep',refs:['aao','watson','chang'],
+ title:{es:'Pausas y descanso',en:'Breaks and Rest'},
+ lead:{es:'Tus ojos, tu espalda y tu cerebro necesitan pausas, aunque no te las pidan en voz alta.',en:'Your eyes, back and brain need breaks, even when they do not ask out loud.'},
+ body:[
+  {es:'Mirar una pantalla durante mucho tiempo hace que parpadeemos menos, lo que contribuye a la fatiga visual. La Academia Americana de Oftalmología recomienda la regla 20-20-20: cada 20 minutos, mira algo que esté a unos 20 pies (unos 6 metros) durante 20 segundos.',en:'Looking at a screen for a long time makes us blink less, which contributes to eye strain. The American Academy of Ophthalmology recommends the 20-20-20 rule: every 20 minutes, look at something about 20 feet (6 meters) away for 20 seconds.'},
+  {es:'El sueño es la pausa más importante. Las sociedades de medicina del sueño recomiendan que los adultos duerman 7 horas o más por noche de forma regular. Dormir poco afecta la memoria, la concentración y el estado de ánimo.',en:'Sleep is the most important break. Sleep medicine societies recommend that adults regularly sleep 7 or more hours per night. Too little sleep affects memory, concentration and mood.'},
+  {es:'Usar pantallas luminosas justo antes de dormir puede retrasar el sueño. Un hábito sencillo es apagar las pantallas un rato antes de acostarte y dejar el celular cargando fuera de la cama.',en:'Using bright screens right before bed can delay sleep. A simple habit is to switch off screens a while before going to bed and leave your phone charging away from the bed.'}
+ ],
+ keys:[
+  {es:'Aplica la regla 20-20-20 mientras estudias.',en:'Apply the 20-20-20 rule while studying.'},
+  {es:'Procura dormir 7 horas o más.',en:'Aim for 7 or more hours of sleep.'},
+  {es:'Crea una rutina sin pantallas antes de dormir.',en:'Build a screen-free routine before bed.'}
+ ],
+ fact:{es:'En un estudio de laboratorio, leer en un dispositivo electrónico luminoso antes de dormir, comparado con un libro impreso, hizo que las personas tardaran más en conciliar el sueño y se sintieran menos alertas a la mañana siguiente.',en:'In a laboratory study, reading on a light-emitting device before bed, compared with a printed book, made people take longer to fall asleep and feel less alert the next morning.',cite:'chang'},
+ hint:{es:'Indica a qué hora te levantas y el planificador calculará tu hora ideal para dormir y para apagar pantallas.',en:'Enter the time you wake up and the planner will calculate your ideal bedtime and screen-off time.'}
+},
+/* 4.1 */
+{id:'4-1',mod:3,art:'lock',widget:'password',refs:['nist','cisaPw','cisaMfa'],
+ title:{es:'Seguridad de contraseñas',en:'Password Security'},
+ lead:{es:'Una contraseña larga es mucho más difícil de adivinar que una corta llena de símbolos.',en:'A long password is much harder to guess than a short one full of symbols.'},
+ body:[
+  {es:'Las guías del Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST) priorizan la longitud sobre la complejidad y recomiendan no obligar a cambiar contraseñas periódicamente sin motivo. La agencia de ciberseguridad CISA sugiere contraseñas de al menos 16 caracteres.',en:'The U.S. National Institute of Standards and Technology (NIST) guidelines prioritize length over complexity and advise against forcing periodic password changes without reason. The cybersecurity agency CISA suggests passwords of at least 16 characters.'},
+  {es:'Una buena opción es la frase de contraseña: varias palabras al azar unidas, por ejemplo “tortuga-faro-limón-guitarra”. Es fácil de recordar para ti y difícil de adivinar para otros.',en:'A good option is a passphrase: several random words joined together, for example “turtle-lighthouse-lemon-guitar.” It is easy for you to remember and hard for others to guess.'},
+  {es:'Nunca reutilices la misma contraseña en varias cuentas: si una se filtra, todas quedan expuestas. Un gestor de contraseñas y la autenticación en dos pasos (por ejemplo, un código en tu celular) añaden una capa extra de protección.',en:'Never reuse the same password across accounts: if one leaks, all of them are exposed. A password manager and two-step authentication (for example, a code on your phone) add an extra layer of protection.'}
+ ],
+ keys:[
+  {es:'Longitud primero: 16 caracteres o más.',en:'Length first: 16 characters or more.'},
+  {es:'Una contraseña distinta para cada cuenta.',en:'A different password for every account.'},
+  {es:'Activa la autenticación en dos pasos.',en:'Turn on two-step authentication.'}
+ ],
+ fact:{es:'CISA recomienda activar la autenticación multifactor en cuentas importantes como correo, banca y redes sociales, porque aunque alguien conozca tu contraseña, necesitaría un segundo factor para entrar.',en:'CISA recommends turning on multifactor authentication for important accounts like email, banking and social media, because even if someone knows your password, they would need a second factor to get in.',cite:'cisaMfa'},
+ hint:{es:'Escribe una contraseña de prueba (no uses una real) para ver qué tan fuerte es, o genera una frase de contraseña. Nada de lo que escribas se guarda ni se envía.',en:'Type a test password (do not use a real one) to see how strong it is, or generate a passphrase. Nothing you type is stored or sent.'}
+},
+/* 4.2 */
+{id:'4-2',mod:3,art:'phish',widget:'phishing',refs:['cisaPh'],
+ title:{es:'Phishing y estafas en línea',en:'Phishing and Online Scams'},
+ lead:{es:'El phishing es un engaño en el que alguien se hace pasar por una persona o entidad de confianza para robar tus datos o tu dinero.',en:'Phishing is a scam in which someone pretends to be a trusted person or organization to steal your data or money.'},
+ body:[
+  {es:'Puede llegar por correo, SMS, WhatsApp, redes sociales o llamadas. Los mensajes suelen tener señales comunes: urgencia (“tu cuenta será bloqueada hoy”), premios inesperados, remitentes o enlaces que no coinciden con la entidad real y solicitudes de contraseñas, códigos o datos bancarios.',en:'It can arrive by email, text message, WhatsApp, social media or phone calls. Messages often share common signs: urgency (“your account will be blocked today”), unexpected prizes, senders or links that do not match the real organization, and requests for passwords, codes or bank details.'},
+  {es:'Ante la duda, no hagas clic. Comunícate con la entidad por su canal oficial (su página web escrita por ti, su aplicación o su número oficial) y verifica. Ninguna entidad seria te pedirá tu contraseña o el código que te llega por SMS.',en:'When in doubt, do not click. Contact the organization through its official channel (its website typed by you, its app or its official number) and verify. No legitimate organization will ask for your password or the code sent to you by text.'},
+  {es:'Si ya caíste, actúa rápido: cambia la contraseña, activa la autenticación en dos pasos, avisa a tu banco si diste datos financieros y reporta el mensaje.',en:'If you already fell for it, act fast: change your password, turn on two-step authentication, notify your bank if you shared financial details and report the message.'}
+ ],
+ keys:[
+  {es:'Desconfía de la urgencia y de los premios inesperados.',en:'Be wary of urgency and unexpected prizes.'},
+  {es:'Revisa el remitente y el enlace antes de hacer clic.',en:'Check the sender and the link before clicking.'},
+  {es:'Nunca compartas contraseñas ni códigos de verificación.',en:'Never share passwords or verification codes.'}
+ ],
+ fact:{es:'CISA resume la defensa contra el phishing en tres acciones: reconocer las señales, resistir la tentación de hacer clic y reportar o eliminar el mensaje.',en:'CISA sums up phishing defense in three actions: recognize the signs, resist the urge to click, and report or delete the message.',cite:'cisaPh'},
+ hint:{es:'Lee cada mensaje y decide si es legítimo o un intento de phishing. Los ejemplos son ficticios.',en:'Read each message and decide whether it is legitimate or a phishing attempt. The examples are fictional.'}
+},
+/* 5.1 */
+{id:'5-1',mod:4,art:'social',widget:'quiz',refs:['hunt'],
+ title:{es:'Redes sociales',en:'Social Media'},
+ lead:{es:'Las redes sociales conectan, informan y entretienen, pero también pueden alimentar la comparación constante y el uso compulsivo.',en:'Social media connects, informs and entertains, but it can also fuel constant comparison and compulsive use.'},
+ body:[
+  {es:'Muchas plataformas están diseñadas para mantenerte el mayor tiempo posible: el desplazamiento infinito, la reproducción automática y las notificaciones buscan que sigas un poco más. Saberlo te ayuda a decidir cuándo parar.',en:'Many platforms are designed to keep you as long as possible: infinite scroll, autoplay and notifications aim to keep you there a bit longer. Knowing this helps you decide when to stop.'},
+  {es:'Lo que ves en redes es una selección: las personas publican sus mejores momentos. Compararte con esa versión editada puede afectar cómo te sientes contigo mismo. Silenciar o dejar de seguir cuentas que te generan malestar es una decisión válida.',en:'What you see on social media is a selection: people post their best moments. Comparing yourself with that edited version can affect how you feel about yourself. Muting or unfollowing accounts that make you feel bad is a valid choice.'},
+  {es:'Un estudio experimental con estudiantes universitarios encontró que limitar el uso de redes sociales durante tres semanas redujo los síntomas de soledad y depresión.',en:'An experimental study with college students found that limiting social media use for three weeks reduced symptoms of loneliness and depression.'}
+ ],
+ keys:[
+  {es:'Prefiere el uso activo (conversar, crear) al pasivo.',en:'Prefer active use (talking, creating) over passive use.'},
+  {es:'Recuerda que las publicaciones son versiones editadas.',en:'Remember that posts are edited versions.'},
+  {es:'Cura tu feed: sigue lo que te aporta.',en:'Curate your feed: follow what adds value.'}
+ ],
+ fact:{es:'En el estudio de Hunt et al. (2018), los participantes que limitaron su uso a 10 minutos por plataforma al día (unos 30 minutos en total) mostraron reducciones significativas de soledad y depresión frente al grupo de control.',en:'In Hunt et al. (2018), participants who limited their use to 10 minutes per platform per day (about 30 minutes in total) showed significant reductions in loneliness and depression compared with the control group.',cite:'hunt'},
+ hint:{es:'Responde el cuestionario. Cada respuesta incluye una explicación.',en:'Answer the quiz. Each answer includes an explanation.'}
+},
+/* 5.2 */
+{id:'5-2',mod:4,art:'unplug',widget:'challenge',refs:['who','watson'],
+ title:{es:'Desconexión digital',en:'Digital Disconnection'},
+ lead:{es:'Desconectarse por momentos no es huir de la tecnología, sino recuperar espacio para lo que también importa.',en:'Disconnecting at times is not escaping technology, but making room for what also matters.'},
+ body:[
+  {es:'La desconexión no tiene que ser extrema. Pequeños espacios sin pantallas durante el día, como las comidas, el camino a clase o la primera hora de la mañana, ayudan a descansar la mente y a estar presente con las personas que te rodean.',en:'Disconnecting does not have to be extreme. Small screen-free moments during the day, like meals, the commute to class or the first hour of the morning, help rest your mind and be present with the people around you.'},
+  {es:'Herramientas como el modo “No molestar”, los límites de uso por aplicación o los horarios de descanso del teléfono hacen que desconectarte dependa menos de tu fuerza de voluntad.',en:'Tools like “Do Not Disturb,” per-app limits or your phone’s downtime schedules make disconnecting depend less on willpower.'},
+  {es:'Usa ese tiempo recuperado para moverte, dormir mejor, salir con amigos o retomar un pasatiempo. La actividad física y el sueño suficiente son dos de los pilares más sólidos del bienestar.',en:'Use that recovered time to move, sleep better, meet friends or pick up a hobby again. Physical activity and enough sleep are two of the strongest pillars of well-being.'}
+ ],
+ keys:[
+  {es:'Empieza con desconexiones pequeñas y frecuentes.',en:'Start with small, frequent disconnections.'},
+  {es:'Usa las funciones del teléfono a tu favor.',en:'Use your phone’s features in your favor.'},
+  {es:'Llena el tiempo libre con movimiento y personas.',en:'Fill free time with movement and people.'}
+ ],
+ fact:{es:'La OMS recomienda que los adultos realicen actividades de fortalecimiento muscular al menos dos días por semana, además de la actividad aeróbica: un buen uso para el tiempo que recuperas lejos de la pantalla.',en:'WHO recommends that adults do muscle-strengthening activities at least two days a week, in addition to aerobic activity: a good use for the time you recover away from screens.',cite:'who'},
+ hint:{es:'Acepta el reto de 7 días. Marca cada día completado; tu progreso se guarda en este navegador.',en:'Take the 7-day challenge. Check each completed day; your progress is saved in this browser.'}
+}
+];
+
+/* ============ Ilustraciones SVG originales ============ */
+function art(kind,col){
+  const bg=`<rect width="400" height="300" fill="${col}" opacity=".14"/><circle cx="330" cy="60" r="90" fill="${col}" opacity=".18"/><circle cx="60" cy="270" r="70" fill="${col}" opacity=".12"/>`;
+  const ink='#14213d',paper='#fffdf8';
+  const S={
+   home:`<rect x="120" y="50" width="160" height="210" rx="24" fill="${ink}"/><rect x="132" y="66" width="136" height="176" rx="14" fill="${paper}"/><circle cx="200" cy="130" r="38" fill="${col}"/><path d="M182 132l12 12 24-26" stroke="${paper}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="186" width="96" height="10" rx="5" fill="${ink}" opacity=".2"/><rect x="164" y="204" width="72" height="10" rx="5" fill="${ink}" opacity=".12"/><circle cx="80" cy="110" r="22" fill="#e76f51"/><rect x="300" y="170" width="44" height="44" rx="12" fill="#d98e1f"/><path d="M58 200c30-30 50-10 60-30" stroke="${ink}" stroke-width="3" fill="none" stroke-dasharray="6 6"/>`,
+   balance:`<path d="M90 230h220" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M200 230V90" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M110 120L290 100" stroke="${ink}" stroke-width="6" stroke-linecap="round"/><path d="M110 120l-30 60h60z" fill="${col}"/><path d="M290 100l-30 60h60z" fill="#e76f51"/><rect x="88" y="150" width="44" height="26" rx="6" fill="${paper}"/><circle cx="290" cy="150" r="16" fill="${paper}"/><circle cx="200" cy="88" r="14" fill="${paper}" stroke="${ink}" stroke-width="5"/>`,
+   habits:`<circle cx="200" cy="150" r="88" fill="none" stroke="${ink}" stroke-width="6" stroke-dasharray="14 12"/><circle cx="200" cy="62" r="28" fill="${col}"/><circle cx="276" cy="194" r="28" fill="#e76f51"/><circle cx="124" cy="194" r="28" fill="#d98e1f"/><path d="M190 52l10 10 14-16" stroke="${paper}" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="264" y="182" width="24" height="24" rx="4" fill="${paper}"/><path d="M114 186h20M114 196h14" stroke="${paper}" stroke-width="5" stroke-linecap="round"/><rect x="176" y="118" width="48" height="76" rx="10" fill="${ink}"/><rect x="182" y="126" width="36" height="56" rx="5" fill="${paper}"/>`,
+   calendar:`<rect x="100" y="60" width="200" height="190" rx="20" fill="${paper}" stroke="${ink}" stroke-width="6"/><rect x="100" y="60" width="200" height="50" rx="20" fill="${col}"/><rect x="100" y="90" width="200" height="20" fill="${col}"/><path d="M140 44v34M260 44v34" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${122+c*42}" y="${126+r*30}" width="30" height="20" rx="5" fill="${(r*4+c)%5===1?'#e76f51':ink}" opacity="${(r*4+c)%5===1?1:.15}"/>`).join('')).join('')}`,
+   timer:`<circle cx="200" cy="160" r="96" fill="${paper}" stroke="${ink}" stroke-width="7"/><path d="M200 160V100" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><path d="M200 160l40 24" stroke="#e76f51" stroke-width="7" stroke-linecap="round"/><path d="M200 64a96 96 0 0 1 83 48L200 160z" fill="${col}" opacity=".85"/><rect x="186" y="38" width="28" height="22" rx="6" fill="${ink}"/><circle cx="200" cy="160" r="10" fill="${ink}"/>`,
+   screen:`<rect x="70" y="60" width="260" height="160" rx="16" fill="${ink}"/><rect x="84" y="74" width="232" height="132" rx="8" fill="${paper}"/><rect x="170" y="220" width="60" height="20" fill="${ink}"/><rect x="140" y="240" width="120" height="12" rx="6" fill="${ink}"/><rect x="104" y="150" width="26" height="40" rx="4" fill="${col}"/><rect x="142" y="124" width="26" height="66" rx="4" fill="${col}"/><rect x="180" y="100" width="26" height="90" rx="4" fill="#e76f51"/><rect x="218" y="134" width="26" height="56" rx="4" fill="${col}"/><rect x="256" y="160" width="26" height="30" rx="4" fill="${col}"/>`,
+   rest:`<path d="M250 70a70 70 0 1 0 50 120 80 80 0 0 1-50-120z" fill="${ink}"/><circle cx="110" cy="90" r="5" fill="${ink}"/><circle cx="150" cy="60" r="4" fill="${ink}"/><circle cx="330" cy="110" r="4" fill="${ink}"/><path d="M80 240h240" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><rect x="100" y="200" width="200" height="40" rx="14" fill="${col}"/><rect x="110" y="186" width="60" height="26" rx="12" fill="${paper}"/><text x="300" y="70" font-family="Fraunces,serif" font-size="34" font-weight="700" fill="${ink}">z</text><text x="322" y="44" font-family="Fraunces,serif" font-size="24" font-weight="700" fill="${ink}">z</text>`,
+   lock:`<path d="M150 140v-30a50 50 0 0 1 100 0v30" stroke="${ink}" stroke-width="16" fill="none"/><rect x="120" y="136" width="160" height="124" rx="22" fill="${col}"/><circle cx="200" cy="190" r="16" fill="${ink}"/><rect x="194" y="196" width="12" height="34" rx="6" fill="${ink}"/>${[0,1,2,3,4].map(i=>`<circle cx="${70+i*14}" cy="70" r="5" fill="#e76f51"/>`).join('')}<path d="M300 60l10 18 20 3-14 14 3 20-19-9-18 9 4-20-15-14 20-3z" fill="#d98e1f"/>`,
+   phish:`<rect x="70" y="80" width="200" height="140" rx="14" fill="${paper}" stroke="${ink}" stroke-width="6"/><path d="M70 92l100 70 100-70" stroke="${ink}" stroke-width="6" fill="none"/><path d="M310 60v110a28 28 0 0 1-56 0" stroke="${ink}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="310" cy="56" r="8" fill="${ink}"/><circle cx="268" cy="196" r="34" fill="#e76f51"/><path d="M268 178v22M268 210v2" stroke="${paper}" stroke-width="8" stroke-linecap="round"/>`,
+   social:`<rect x="60" y="70" width="150" height="90" rx="18" fill="${col}"/><path d="M90 160l-10 30 36-30z" fill="${col}"/><rect x="190" y="130" width="150" height="90" rx="18" fill="${ink}"/><path d="M310 220l10 30-36-30z" fill="${ink}"/><circle cx="100" cy="115" r="8" fill="${paper}"/><circle cx="135" cy="115" r="8" fill="${paper}"/><circle cx="170" cy="115" r="8" fill="${paper}"/><path d="M250 165c0-10 16-12 16 0 0-12 16-10 16 0 0 12-16 20-16 22 0-2-16-10-16-22z" fill="#e76f51"/>`,
+   unplug:`<path d="M60 200c50 0 60-60 110-60" stroke="${ink}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="166" y="118" width="50" height="44" rx="8" fill="${ink}"/><path d="M216 130h20M216 150h20" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><rect x="262" y="112" width="50" height="56" rx="10" fill="${col}"/><path d="M262 140h-14" stroke="${col}" stroke-width="7"/><path d="M312 140c40 0 30 70 0 70" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M236 110l14-20M246 170l14 20M240 140h12" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="80" r="26" fill="#d98e1f"/>`
+  };
+  return `<svg viewBox="0 0 400 300" role="img" aria-hidden="true">${bg}${S[kind]||S.home}</svg>`;
+}
+
+/* ============ Widgets ============ */
+const W={};
+
+/* 1.1 Tarjetas giratorias */
+W.flips={
+ data:[
+  {ic:'🎯',t:{es:'Atención',en:'Attention'},b:{es:'Tu capacidad de concentración es limitada. Decide en qué la inviertes y protégela de interrupciones innecesarias.',en:'Your ability to focus is limited. Decide where you invest it and protect it from unnecessary interruptions.'}},
+  {ic:'🧍',t:{es:'Salud física',en:'Physical health'},b:{es:'Postura, descanso visual, sueño y movimiento. El cuerpo también siente las horas frente a la pantalla.',en:'Posture, eye rest, sleep and movement. Your body also feels the hours in front of a screen.'}},
+  {ic:'💬',t:{es:'Relaciones',en:'Relationships'},b:{es:'La tecnología puede acercarte a otros, pero también alejarte de quienes tienes al lado. Busca presencia real.',en:'Technology can bring you closer to others, but also distance you from those next to you. Look for real presence.'}},
+  {ic:'🛡️',t:{es:'Seguridad',en:'Safety'},b:{es:'Proteger tus cuentas, tus datos y tu privacidad también es parte de estar bien en el mundo digital.',en:'Protecting your accounts, data and privacy is also part of being well in the digital world.'}}
+ ],
+ html(){return `<div class="flips">${this.data.map((d,i)=>`<button class="flip" aria-pressed="false" data-i="${i}"><div class="flip-in"><div class="flip-f"><div class="ic" aria-hidden="true">${d.ic}</div><div><b>${t(d.t)}</b><br><span>${state.lang==='es'?'Toca para girar':'Tap to flip'}</span></div></div><div class="flip-b">${t(d.b)}</div></div></button>`).join('')}</div><p class="mini" id="flipCount" style="margin-top:12px"></p>`},
+ init(root){const upd=()=>{const n=$$('.flip[aria-pressed="true"]',root).length;$('#flipCount',root).textContent=(state.lang==='es'?`Has descubierto ${n} de 4 dimensiones.`:`You have discovered ${n} of 4 dimensions.`)+(n===4?(state.lang==='es'?' ¡Excelente!':' Excellent!'):'')};
+  $$('.flip',root).forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()});upd()}
+};
+
+/* 1.2 Autodiagnóstico de hábitos */
+W.habits={
+ items:[
+  {es:'Reviso el celular apenas me despierto.',en:'I check my phone as soon as I wake up.'},
+  {es:'Uso el celular en la cama antes de dormir.',en:'I use my phone in bed before sleeping.'},
+  {es:'Tengo activadas las notificaciones de casi todas las aplicaciones.',en:'I have notifications on for almost every app.'},
+  {es:'Abro redes sociales mientras estudio o trabajo.',en:'I open social media while studying or working.'},
+  {es:'Pierdo la noción del tiempo viendo videos cortos.',en:'I lose track of time watching short videos.'},
+  {es:'Como mirando una pantalla.',en:'I eat while looking at a screen.'},
+  {es:'Me siento ansioso/a si no tengo el celular cerca.',en:'I feel anxious if my phone is not nearby.'},
+  {es:'Paso más de 2 horas seguidas sentado/a frente al computador sin pausas.',en:'I spend over 2 hours straight at the computer without breaks.'}
+ ],
+ html(){return `<div class="checks">${this.items.map((it,i)=>`<label class="check"><input type="checkbox" data-i="${i}"><span>${t(it)}</span></label>`).join('')}</div><div class="result" id="habRes" aria-live="polite"></div>`},
+ init(root){const es=state.lang==='es';const res=$('#habRes',root);
+  const upd=()=>{const n=$$('input:checked',root).length;let lvl,msg;
+   if(n<=2){lvl=es?'Equilibrio saludable':'Healthy balance';msg=es?'Tus hábitos digitales parecen bastante equilibrados. Sigue explorando el recurso para fortalecerlos.':'Your digital habits look quite balanced. Keep exploring to strengthen them.'}
+   else if(n<=5){lvl=es?'Hay aspectos por mejorar':'Room for improvement';msg=es?'Algunos hábitos automáticos están ocupando tu tiempo y atención. Te recomendamos el módulo de Gestión del tiempo y el de Hábitos saludables.':'Some automatic habits are taking your time and attention. We recommend the Time Management and Healthy Habits modules.'}
+   else{lvl=es?'Momento de hacer cambios':'Time for changes';msg=es?'Muchos de tus hábitos giran alrededor del celular. Elige uno solo para cambiar esta semana y prueba el reto de 7 días del módulo 5.':'Many of your habits revolve around your phone. Pick just one to change this week and try the 7-day challenge in module 5.'}
+   res.innerHTML=`<b>${n}/8 · ${lvl}</b><div class="meter"><i style="width:${n/8*100}%"></i></div>${msg}`};
+  $$('input',root).forEach(i=>i.onchange=upd);upd()}
+};
+
+/* 2.1 Matriz de Eisenhower */
+W.matrix={
+ q:[{es:'Hacer ahora',en:'Do now'},{es:'Programar',en:'Schedule'},{es:'Limitar o delegar',en:'Limit or delegate'},{es:'Eliminar',en:'Eliminate'}],
+ qd:[{es:'Urgente e importante',en:'Urgent and important'},{es:'Importante, no urgente',en:'Important, not urgent'},{es:'Urgente, no importante',en:'Urgent, not important'},{es:'Ni urgente ni importante',en:'Neither urgent nor important'}],
+ tasks:[
+  {t:{es:'Entregar un trabajo que vence esta noche',en:'Submit an assignment due tonight'},a:0,f:{es:'Tiene fecha límite inmediata y afecta tu nota.',en:'It has an immediate deadline and affects your grade.'}},
+  {t:{es:'Estudiar para el examen de la próxima semana',en:'Study for next week’s exam'},a:1,f:{es:'Es importante pero aún hay tiempo: agéndalo en bloques.',en:'It matters but there is still time: schedule it in blocks.'}},
+  {t:{es:'Responder de inmediato un chat grupal sobre memes',en:'Reply right away to a group chat about memes'},a:2,f:{es:'Parece urgente por la notificación, pero puede esperar.',en:'The notification makes it feel urgent, but it can wait.'}},
+  {t:{es:'Ver videos cortos sin un propósito',en:'Watch short videos with no purpose'},a:3,f:{es:'No aporta a tus metas; si lo haces, que sea un descanso con límite.',en:'It does not serve your goals; if you do it, make it a limited break.'}},
+  {t:{es:'Hacer 30 minutos de ejercicio',en:'Do 30 minutes of exercise'},a:1,f:{es:'Clave para tu salud, pero nunca se siente urgente: prográmalo.',en:'Key for your health, but it never feels urgent: schedule it.'}}
+ ],
+ html(){return `<div class="quad">${this.q.map((q,i)=>`<div><b>${i+1}. ${t(q)}</b>${t(this.qd[i])}</div>`).join('')}</div>${this.tasks.map((k,i)=>`<div class="matrix-task" data-i="${i}"><span><b>${t(k.t)}</b></span><div class="opts">${this.q.map((q,j)=>`<button aria-pressed="false" data-j="${j}">${j+1}. ${t(q)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}<div class="result" id="mxRes"></div>`},
+ init(root){const es=state.lang==='es';const score={};
+  const upd=()=>{const n=Object.values(score).filter(Boolean).length,a=Object.keys(score).length;$('#mxRes',root).innerHTML=`<b>${es?'Aciertos':'Correct'}: ${n}/${this.tasks.length}</b>${a===this.tasks.length?(es?' · Recuerda: lo importante necesita un espacio reservado en tu agenda.':' · Remember: important tasks need reserved time in your schedule.'):''}`};
+  $$('.matrix-task',root).forEach(row=>{const k=this.tasks[row.dataset.i];
+   $$('button',row).forEach(b=>b.onclick=()=>{$$('button',row).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+    const ok=+b.dataset.j===k.a;score[row.dataset.i]=ok;row.classList.toggle('ok',ok);row.classList.toggle('bad',!ok);
+    $('.fb',row).textContent=(ok?(es?'✓ Correcto. ':'✓ Correct. '):(es?`✗ Sugerido: ${k.a+1}. ${t(this.q[k.a])}. `:`✗ Suggested: ${k.a+1}. ${t(this.q[k.a])}. `))+t(k.f);upd()})});upd()}
+};
+
+/* 2.2 Pomodoro */
+let pomoTimer=null;
+W.pomodoro={
+ html(){const es=state.lang==='es';return `<div class="pomo"><div class="ring"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="#e4dccb" stroke-width="12" fill="none"/><circle id="pRing" cx="100" cy="100" r="88" stroke="var(--mc)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><div class="time"><span id="pTime">25:00</span><small id="pMode">${es?'Concentración':'Focus'}</small></div></div>
+ <div><div class="row" style="margin-bottom:14px"><button class="btn alt sm" id="pStart">${es?'Iniciar':'Start'}</button><button class="btn line sm" id="pReset">${es?'Reiniciar':'Reset'}</button></div>
+ <div class="row" role="group" aria-label="Modo"><button class="chip" data-m="25" aria-pressed="true">${es?'Concentración 25 min':'Focus 25 min'}</button><button class="chip" data-m="5" aria-pressed="false">${es?'Descanso 5 min':'Break 5 min'}</button><button class="chip" data-m="15" aria-pressed="false">${es?'Descanso largo 15 min':'Long break 15 min'}</button></div>
+ <p class="mini" style="margin-top:14px">${es?'Pomodoros completados hoy':'Pomodoros completed today'}: <b id="pCount">0</b> 🍅</p>
+ <p class="mini">${es?'Consejo: escribe en un papel la única tarea que harás antes de iniciar.':'Tip: write down the single task you will do before starting.'}</p></div></div>`},
+ init(root){const es=state.lang==='es';clearInterval(pomoTimer);let total=25*60,left=total,running=false,mins=25;
+  const today=new Date().toDateString();let rec=store.get('pomo',{d:today,n:0});if(rec.d!==today)rec={d:today,n:0};
+  const ring=$('#pRing',root),tm=$('#pTime',root),btn=$('#pStart',root);
+  const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;ring.style.strokeDashoffset=552.9*(1-left/total);$('#pCount',root).textContent=rec.n};
+  const stop=()=>{clearInterval(pomoTimer);running=false;btn.textContent=es?'Continuar':'Resume'};
+  const set=m=>{clearInterval(pomoTimer);running=false;mins=m;total=left=m*60;btn.textContent=es?'Iniciar':'Start';$('#pMode',root).textContent=m===25?(es?'Concentración':'Focus'):(es?'Descanso':'Break');$$('.chip',root).forEach(c=>c.setAttribute('aria-pressed',+c.dataset.m===m));draw()};
+  btn.onclick=()=>{if(running){stop();return}running=true;btn.textContent=es?'Pausar':'Pause';
+   pomoTimer=setInterval(()=>{if(!document.body.contains(root)){clearInterval(pomoTimer);return}left--;if(left<=0){clearInterval(pomoTimer);running=false;if(mins===25){rec.n++;store.set('pomo',rec)}
+    tm.textContent='00:00';ring.style.strokeDashoffset=552.9;btn.textContent=es?'Iniciar':'Start';$('#pMode',root).textContent=es?'¡Tiempo!':'Time!';$('#pCount',root).textContent=rec.n;left=total;return}draw()},1000)};
+  $('#pReset',root).onclick=()=>set(mins);$$('.chip',root).forEach(c=>c.onclick=()=>set(+c.dataset.m));draw()}
+};
+
+/* 3.1 Slider de tiempo en pantalla */
+W.slider={
+ html(){const es=state.lang==='es';return `<label class="field" for="stR">${es?'Horas diarias de pantalla por ocio':'Daily leisure screen hours'}: <span style="font-family:var(--fh);font-size:28px;color:var(--mc)" id="stV">3</span></label><input type="range" id="stR" min="0" max="12" step="0.5" value="3" aria-describedby="stMsg"><div class="row" style="justify-content:space-between" aria-hidden="true"><span class="mini">0 h</span><span class="mini">12 h</span></div>
+ <div class="stats"><div class="stat"><b id="stW">21</b><span>${es?'horas por semana':'hours per week'}</span></div><div class="stat"><b id="stY">1095</b><span>${es?'horas por año':'hours per year'}</span></div><div class="stat"><b id="stD">46</b><span>${es?'días completos al año':'full days per year'}</span></div></div><div class="result" id="stMsg" aria-live="polite"></div>`},
+ init(root){const es=state.lang==='es';const r=$('#stR',root);
+  const upd=()=>{const h=+r.value;$('#stV',root).textContent=h;$('#stW',root).textContent=Math.round(h*7*10)/10;$('#stY',root).textContent=Math.round(h*365);$('#stD',root).textContent=Math.round(h*365/24);
+   let m;if(h<=2)m=es?'Mantienes un uso recreativo moderado. Lo importante es que ese tiempo sea elegido por ti y no por inercia.':'You keep a moderate recreational use. What matters is that you choose that time, not inertia.';
+   else if(h<=4)m=es?'Es un uso considerable. Pregúntate: ¿cuántas de esas horas son uso activo y cuántas son desplazamiento sin rumbo? Intenta recuperar 30 minutos al día para moverte.':'That is considerable use. Ask yourself: how many of those hours are active use and how many are aimless scrolling? Try to recover 30 minutes a day to move.';
+   else m=es?`Equivale a ${Math.round(h*365/24)} días completos al año. Prueba a fijar límites por aplicación en tu teléfono y reemplaza un bloque diario por actividad física o descanso.`:`That equals ${Math.round(h*365/24)} full days a year. Try setting app limits on your phone and replace one daily block with physical activity or rest.`;
+   $('#stMsg',root).innerHTML=`<b>${es?'Reflexión':'Reflection'}:</b> ${m} <span class="mini">${es?'No existe un número mágico universal; esta herramienta es solo para tomar conciencia.':'There is no universal magic number; this tool is only for awareness.'}</span>`};
+  r.oninput=upd;upd()}
+};
+
+/* 3.2 Planificador de sueño + pausa 20-20-20 */
+let eyeTimer=null;
+W.sleep={
+ html(){const es=state.lang==='es';return `<div class="row" style="align-items:flex-end;gap:16px"><label class="field" for="wake">${es?'¿A qué hora te levantas?':'What time do you wake up?'}<input type="time" id="wake" value="06:00"></label><label class="field" for="hrs">${es?'Horas de sueño objetivo':'Target sleep hours'}<input type="number" id="hrs" min="7" max="9" step="0.5" value="8"></label></div>
+ <div class="stats"><div class="stat"><b id="slOff">—</b><span>${es?'apaga pantallas':'screens off'}</span></div><div class="stat"><b id="slBed">—</b><span>${es?'hora de acostarte':'bedtime'}</span></div><div class="stat"><b id="slWake">—</b><span>${es?'hora de despertar':'wake-up time'}</span></div></div><div class="result" id="slMsg" aria-live="polite"></div>
+ <div class="eyebreak"><div class="cd" id="eyeCd">20</div><div style="flex:1;min-width:200px"><b>${es?'Pausa visual 20-20-20':'20-20-20 eye break'}</b><br><span class="mini">${es?'Pulsa el botón y mira algo lejano durante 20 segundos.':'Press the button and look at something far away for 20 seconds.'}</span></div><button class="btn alt sm" id="eyeBtn">${es?'Hacer pausa':'Take a break'}</button></div>`},
+ init(root){const es=state.lang==='es';clearInterval(eyeTimer);
+  const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`};
+  const upd=()=>{const [h,m]=($('#wake',root).value||'06:00').split(':').map(Number);let hrs=+$('#hrs',root).value;if(!(hrs>=7&&hrs<=9))hrs=8;const w=h*60+m,bed=w-hrs*60-15,off=bed-60;
+   $('#slOff',root).textContent=fmt(off);$('#slBed',root).textContent=fmt(bed);$('#slWake',root).textContent=fmt(w);
+   $('#slMsg',root).innerHTML=es?`Para dormir <b>${hrs} horas</b> (más unos 15 minutos para conciliar el sueño), acuéstate a las <b>${fmt(bed)}</b> y deja las pantallas desde las <b>${fmt(off)}</b>. Deja el celular cargando lejos de la cama.`:`To sleep <b>${hrs} hours</b> (plus about 15 minutes to fall asleep), go to bed at <b>${fmt(bed)}</b> and put screens away from <b>${fmt(off)}</b>. Leave your phone charging away from your bed.`};
+  $('#wake',root).oninput=upd;$('#hrs',root).oninput=upd;upd();
+  const eb=$('#eyeBtn',root),cd=$('#eyeCd',root);
+  eb.onclick=()=>{clearInterval(eyeTimer);let s=20;cd.textContent=s;eb.disabled=true;eb.textContent=es?'Mira a lo lejos…':'Look far away…';
+   eyeTimer=setInterval(()=>{if(!document.body.contains(root)){clearInterval(eyeTimer);return}s--;cd.textContent=s;if(s<=0){clearInterval(eyeTimer);cd.textContent='✓';eb.disabled=false;eb.textContent=es?'Repetir pausa':'Repeat break'}},1000)}}
+};
+
+/* 4.1 Contraseñas */
+W.password={
+ words:{es:['café','montaña','lápiz','nube','río','tortuga','guitarra','ventana','limón','bicicleta','estrella','jardín','puente','sombrero','volcán','papaya','cometa','faro','tambor','océano','cactus','pingüino','brújula','mango','trueno','cuaderno','almendra','globo','sirena','canela'],
+        en:['coffee','mountain','pencil','cloud','river','turtle','guitar','window','lemon','bicycle','star','garden','bridge','hat','volcano','papaya','comet','lighthouse','drum','ocean','cactus','penguin','compass','mango','thunder','notebook','almond','balloon','siren','cinnamon']},
+ html(){const es=state.lang==='es';return `<label class="field" for="pw">${es?'Contraseña de prueba':'Test password'}<div class="pw-row"><input type="password" id="pw" autocomplete="off" spellcheck="false" placeholder="${es?'Escribe aquí…':'Type here…'}"><button class="btn line sm" id="pwEye" type="button">${es?'Mostrar':'Show'}</button></div></label>
+ <div class="meter" style="height:14px"><i id="pwBar"></i></div><div id="pwOut" aria-live="polite" class="mini"></div>
+ <div class="result" style="margin-top:20px"><b>${es?'Generador de frase de contraseña':'Passphrase generator'}</b><p style="font-family:ui-monospace,Menlo,monospace;font-size:18px;margin:10px 0;word-break:break-all" id="pp">—</p><div class="row"><button class="btn alt sm" id="ppGen">${es?'Generar':'Generate'}</button><button class="btn line sm" id="ppTry">${es?'Probar en el medidor':'Test in meter'}</button></div><p class="mini" style="margin:10px 0 0">${es?'Úsala solo como inspiración: crea la tuya y guárdala en un gestor de contraseñas.':'Use it only as inspiration: create your own and store it in a password manager.'}</p></div>`},
+ score(p){const es=state.lang==='es';if(!p)return{s:0,lbl:'',tips:[]};let s=0;const tips=[];const L=p.length;
+  s+=Math.min(L,24)*3;const sets=[/[a-záéíóúñ]/,/[A-ZÁÉÍÓÚÑ]/,/\d/,/[^\w\sáéíóúñÁÉÍÓÚÑ]/].filter(r=>r.test(p)).length;s+=sets*5;
+  const common=['123456','password','contraseña','qwerty','111111','abc123','12345678','iloveyou','admin','colombia','unad'];
+  if(common.some(c=>p.toLowerCase().includes(c))){s-=30;tips.push(es?'Contiene una palabra o secuencia muy común.':'Contains a very common word or sequence.')}
+  if(/(.)\1{2,}/.test(p)){s-=10;tips.push(es?'Evita repetir el mismo carácter.':'Avoid repeating the same character.')}
+  if(/(19|20)\d{2}/.test(p))tips.push(es?'Parece incluir un año: evita fechas personales.':'It seems to include a year: avoid personal dates.');
+  if(L<12)tips.push(es?'Hazla más larga: apunta a 16 caracteres o más.':'Make it longer: aim for 16+ characters.');
+  else if(L<16)tips.push(es?'Vas bien; unos caracteres más la harían aún más fuerte.':'Good progress; a few more characters would make it even stronger.');
+  s=Math.max(0,Math.min(100,s));const lbl=s<35?(es?'Débil':'Weak'):s<60?(es?'Regular':'Fair'):s<80?(es?'Buena':'Good'):(es?'Muy fuerte':'Very strong');return{s,lbl,tips,L}},
+ init(root){const es=state.lang==='es';const pw=$('#pw',root),bar=$('#pwBar',root),out=$('#pwOut',root);
+  const upd=()=>{const r=this.score(pw.value);bar.style.width=r.s+'%';bar.style.background=r.s<35?'#e76f51':r.s<60?'#d98e1f':r.s<80?'#3a86c8':'#2a9d8f';
+   out.innerHTML=pw.value?`<b style="color:var(--ink)">${r.lbl}</b> · ${r.L} ${es?'caracteres':'characters'}${r.tips.length?'<br>• '+r.tips.join('<br>• '):''}`:(es?'El medidor se actualiza mientras escribes.':'The meter updates as you type.')};
+  pw.oninput=upd;$('#pwEye',root).onclick=()=>{const v=pw.type==='password';pw.type=v?'text':'password';$('#pwEye',root).textContent=v?(es?'Ocultar':'Hide'):(es?'Mostrar':'Show')};
+  const gen=()=>{const w=this.words[state.lang],a=new Uint32Array(4);crypto.getRandomValues(a);const n=new Uint32Array(1);crypto.getRandomValues(n);
+   $('#pp',root).textContent=[...a].map(x=>w[x%w.length]).join('-')+'-'+(n[0]%90+10)};
+  $('#ppGen',root).onclick=gen;$('#ppTry',root).onclick=()=>{pw.value=$('#pp',root).textContent;pw.type='text';$('#pwEye',root).textContent=es?'Ocultar':'Hide';upd()};gen();upd()}
+};
+
+/* 4.2 Detecta el phishing */
+W.phishing={
+ items:[
+  {m:{es:'Correo · De: soporte@campus-verificacion.co',en:'Email · From: support@campus-verification.co'},x:{es:'“¡Su cuenta institucional será BLOQUEADA en 24 horas! Ingrese aquí y confirme su usuario y contraseña: http://campus-login-seguro.co”',en:'“Your student account will be BLOCKED in 24 hours! Click here and confirm your username and password: http://campus-secure-login.co”'},p:true,e:{es:'Phishing: dominio que no es el oficial, urgencia exagerada y solicitud de contraseña.',en:'Phishing: unofficial domain, exaggerated urgency and a request for your password.'}},
+  {m:{es:'SMS · Número desconocido',en:'Text message · Unknown number'},x:{es:'“Felicidades, ganaste un bono de $500.000. Reclámalo hoy pagando $15.000 de envío en bit.ly/premio-ya”',en:'“Congratulations, you won a $500 voucher. Claim it today by paying a $15 shipping fee at bit.ly/prize-now”'},p:true,e:{es:'Estafa: premio inesperado, pago previo y enlace acortado que oculta el destino.',en:'Scam: unexpected prize, upfront payment and a shortened link that hides the destination.'}},
+  {m:{es:'Mensaje en el campus virtual · Docente del curso',en:'Message in the virtual campus · Course teacher'},x:{es:'“Les recuerdo que la entrega de la actividad se realiza en el entorno de evaluación del curso. Cualquier duda, escríbanme por este medio.”',en:'“A reminder that the assignment is submitted in the course evaluation area. If you have questions, write to me here.”'},p:false,e:{es:'Legítimo: llega por el canal oficial, no pide datos y no incluye enlaces externos.',en:'Legitimate: it arrives through the official channel, asks for no data and has no external links.'}},
+  {m:{es:'WhatsApp · Número nuevo',en:'WhatsApp · New number'},x:{es:'“Hola, soy tu primo, cambié de número. ¿Me prestas $200.000? Es urgente, te devuelvo mañana. No le digas a nadie.”',en:'“Hi, it’s your cousin, I changed my number. Can you lend me $200? It’s urgent, I’ll pay you back tomorrow. Don’t tell anyone.”'},p:true,e:{es:'Estafa de suplantación: número nuevo, urgencia, dinero y secreto. Verifica llamando al número que ya conoces.',en:'Impersonation scam: new number, urgency, money and secrecy. Verify by calling the number you already know.'}},
+  {m:{es:'Notificación de tu aplicación de correo',en:'Notification from your email app'},x:{es:'“Se inició sesión en tu cuenta desde un dispositivo nuevo. Si fuiste tú, no tienes que hacer nada. Si no, revisa la actividad desde la configuración de tu cuenta.”',en:'“Your account was signed in from a new device. If it was you, no action needed. If not, review the activity in your account settings.”'},p:false,e:{es:'Legítimo: no pide datos ni contiene enlaces; te invita a revisar desde la propia app.',en:'Legitimate: it asks for no data and has no links; it invites you to check from the app itself.'}}
+ ],
+ html(){const es=state.lang==='es';return `<div class="progress"><i id="phBar"></i></div>${this.items.map((it,i)=>`<div class="phish" data-i="${i}"><div class="meta">${t(it.m)}</div><div class="msg">${t(it.x)}</div><div class="row"><button class="btn sm" data-a="0">✅ ${es?'Legítimo':'Legitimate'}</button><button class="btn sm alt" data-a="1">🎣 Phishing</button></div><p class="fb" style="margin:10px 0 0" aria-live="polite"></p></div>`).join('')}<div class="result" id="phRes"></div>`},
+ init(root){const es=state.lang==='es';const got={};
+  const upd=()=>{const a=Object.keys(got).length,n=Object.values(got).filter(Boolean).length;$('#phBar',root).style.width=(a/this.items.length*100)+'%';
+   $('#phRes',root).innerHTML=`<b>${es?'Puntaje':'Score'}: ${n}/${this.items.length}</b>`+(a===this.items.length?(n===this.items.length?(es?' · ¡Tienes ojo de detective!':' · You have a detective’s eye!'):(es?' · Repasa las señales: urgencia, remitente, enlace y solicitud de datos.':' · Review the signs: urgency, sender, link and data requests.')):'')};
+  $$('.phish',root).forEach(card=>{const it=this.items[card.dataset.i];$$('button',card).forEach(b=>b.onclick=()=>{const ok=(b.dataset.a==='1')===it.p;got[card.dataset.i]=ok;card.classList.remove('ok','bad');card.classList.add(ok?'ok':'bad');$$('button',card).forEach(x=>x.disabled=true);$('.fb',card).innerHTML=`<b>${ok?(es?'¡Correcto!':'Correct!'):(es?'No es así.':'Not quite.')}</b> ${t(it.e)}`;upd()})});upd()}
+};
+
+/* 5.1 Cuestionario */
+W.quiz={
+ qs:[
+  {q:{es:'En el estudio de Hunt et al. (2018), ¿qué límite diario redujo la soledad y la depresión en estudiantes?',en:'In Hunt et al. (2018), what daily limit reduced loneliness and depression in students?'},o:[{es:'Unos 10 minutos por plataforma (≈30 min en total)',en:'About 10 minutes per platform (≈30 min total)'},{es:'Dos horas por plataforma',en:'Two hours per platform'},{es:'Eliminar todas las redes para siempre',en:'Deleting all social media forever'}],a:0,e:{es:'El límite moderado de unos 30 minutos diarios en total fue suficiente para observar mejoras.',en:'A moderate limit of about 30 minutes a day in total was enough to see improvements.'}},
+  {q:{es:'¿Cuál es un ejemplo de uso ACTIVO de redes sociales?',en:'Which is an example of ACTIVE social media use?'},o:[{es:'Deslizar el feed durante una hora sin interactuar',en:'Scrolling the feed for an hour without interacting'},{es:'Conversar con un amigo o crear contenido propio',en:'Chatting with a friend or creating your own content'},{es:'Dejar videos en reproducción automática',en:'Leaving videos on autoplay'}],a:1,e:{es:'El uso activo implica interacción o creación, no solo consumo.',en:'Active use involves interaction or creation, not just consumption.'}},
+  {q:{es:'Una cuenta te hace sentir mal cada vez que la ves. ¿Qué es lo más saludable?',en:'An account makes you feel bad every time you see it. What is the healthiest option?'},o:[{es:'Seguir viéndola para motivarte',en:'Keep watching it to motivate yourself'},{es:'Comentar algo negativo',en:'Leave a negative comment'},{es:'Silenciarla o dejar de seguirla',en:'Mute or unfollow it'}],a:2,e:{es:'Curar tu feed es una forma válida de cuidar tu bienestar.',en:'Curating your feed is a valid way to care for your well-being.'}},
+  {q:{es:'¿Para qué están diseñados el desplazamiento infinito y la reproducción automática?',en:'What are infinite scroll and autoplay designed for?'},o:[{es:'Para que sigas usando la aplicación más tiempo',en:'To keep you using the app longer'},{es:'Para ahorrar batería',en:'To save battery'},{es:'Para proteger tu privacidad',en:'To protect your privacy'}],a:0,e:{es:'Eliminan los puntos naturales de parada; por eso conviene decidir de antemano cuándo salir.',en:'They remove natural stopping points; that is why it helps to decide in advance when to leave.'}}
+ ],
+ html(){return `<div class="progress"><i id="qzBar"></i></div>${this.qs.map((q,i)=>`<div class="quiz-q" data-i="${i}"><p>${i+1}. ${t(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${t(o)}</button>`).join('')}</div><p class="fb" style="margin:8px 0 0" aria-live="polite"></p></div>`).join('')}<div class="result" id="qzRes"></div><button class="btn line sm" id="qzRe" style="margin-top:12px">${state.lang==='es'?'Reintentar':'Try again'}</button>`},
+ init(root){const es=state.lang==='es';const got={};
+  const upd=()=>{const a=Object.keys(got).length,n=Object.values(got).filter(Boolean).length;$('#qzBar',root).style.width=(a/this.qs.length*100)+'%';$('#qzRes',root).innerHTML=`<b>${es?'Resultado':'Result'}: ${n}/${this.qs.length}</b>`};
+  $$('.quiz-q',root).forEach(box=>{const q=this.qs[box.dataset.i];$$('button',box).forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.a;got[box.dataset.i]=ok;$$('button',box).forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');$('.fb',box).innerHTML=`<b>${ok?(es?'¡Bien!':'Well done!'):(es?'Casi.':'Almost.')}</b> ${t(q.e)}`;upd()})});
+  $('#qzRe',root).onclick=()=>render();upd()}
+};
+
+/* 5.2 Reto de 7 días */
+W.challenge={
+ days:[
+  {es:'Desactiva las notificaciones de 3 aplicaciones que no necesitas.',en:'Turn off notifications for 3 apps you do not need.'},
+  {es:'Almuerza o cena sin el celular en la mesa.',en:'Have lunch or dinner without your phone on the table.'},
+  {es:'Deja el celular fuera de la habitación al dormir.',en:'Leave your phone outside the bedroom when you sleep.'},
+  {es:'Estudia un bloque de 50 minutos con el celular en otro lugar.',en:'Study a 50-minute block with your phone somewhere else.'},
+  {es:'Sal a caminar 20 minutos sin audífonos.',en:'Go for a 20-minute walk without headphones.'},
+  {es:'Pasa una hora sin redes sociales después de las 8:00 p. m.',en:'Spend one hour without social media after 8:00 p.m.'},
+  {es:'Llama o visita a alguien en lugar de escribirle.',en:'Call or visit someone instead of texting them.'}
+ ],
+ html(){const es=state.lang==='es';return `<div class="progress" style="height:14px"><i id="chBar"></i></div><p class="mini" id="chTxt"></p><div class="checks">${this.days.map((d,i)=>`<label class="check"><input type="checkbox" data-i="${i}"><span><b>${es?'Día':'Day'} ${i+1}.</b> ${t(d)}</span></label>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn line sm" id="chReset">${es?'Reiniciar reto':'Reset challenge'}</button></div>`},
+ init(root){const es=state.lang==='es';let s=store.get('challenge',[]);
+  const upd=()=>{const n=s.length;$('#chBar',root).style.width=(n/7*100)+'%';$('#chTxt',root).innerHTML=n===7?`<b>${es?'🎉 ¡Completaste el reto! Elige los hábitos que quieres mantener.':'🎉 Challenge complete! Choose the habits you want to keep.'}</b>`:`${es?'Días completados':'Days completed'}: <b>${n}/7</b>`};
+  $$('input',root).forEach(c=>{c.checked=s.includes(+c.dataset.i);c.onchange=()=>{const i=+c.dataset.i;s=c.checked?[...new Set([...s,i])]:s.filter(x=>x!==i);store.set('challenge',s);upd()}});
+  $('#chReset',root).onclick=()=>{s=[];store.set('challenge',s);$$('input',root).forEach(c=>c.checked=false);upd()};upd()}
+};
+
+/* Inicio: ¿cómo te sientes? */
+W.mood={
+ opts:[
+  {t:{es:'😌 En control',en:'😌 In control'},r:{es:'¡Excelente! Te sugerimos el módulo 4 para reforzar tu seguridad en línea.',en:'Excellent! We suggest module 4 to strengthen your online safety.'},go:'4-1'},
+  {t:{es:'🙂 Bien, con algunos excesos',en:'🙂 Good, with some excess'},r:{es:'Empieza por reconocer tus hábitos en el módulo 1.',en:'Start by recognizing your habits in module 1.'},go:'1-2'},
+  {t:{es:'😵‍💫 Me distraigo seguido',en:'😵‍💫 I get distracted often'},r:{es:'El módulo 2 te ayudará a planear tu día y vencer la procrastinación.',en:'Module 2 will help you plan your day and beat procrastination.'},go:'2-2'},
+  {t:{es:'🥱 Cansado/a de las pantallas',en:'🥱 Tired of screens'},r:{es:'Visita el módulo 3 sobre pausas y descanso.',en:'Visit module 3 on breaks and rest.'},go:'3-2'},
+  {t:{es:'😟 Comparándome en redes',en:'😟 Comparing myself online'},r:{es:'El módulo 5 trata el uso consciente de redes sociales.',en:'Module 5 covers mindful social media use.'},go:'5-1'}
+ ],
+ html(){return `<div class="mood-opts" role="group">${this.opts.map((o,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${t(o.t)}</button>`).join('')}</div><div class="mood-out" id="moodOut" aria-live="polite"></div>`},
+ init(root){$$('.chip',root).forEach(c=>c.onclick=()=>{$$('.chip',root).forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');const o=this.opts[c.dataset.i];const out=$('#moodOut',root);out.classList.remove('show');void out.offsetWidth;out.classList.add('show');out.innerHTML=`${t(o.r)} <a class="btn sm" style="margin-left:6px" href="#/s/${o.go}">${state.lang==='es'?'Ir ahora →':'Go now →'}</a>`})}
+};
+
+/* ============ Vistas ============ */
+const done=()=>store.get('done',[]);
+function setColor(i){document.documentElement.style.setProperty('--mc',`var(${MODS[i].c})`)}
+
+function viewHome(){
+  setColor(0);const es=state.lang==='es',d=done();
+  return `<div class="wrap page-enter">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">${es?'Recurso educativo multimedia · Estudiantes universitarios':'Educational multimedia resource · University students'}</div>
+      <h1 style="margin:12px 0 18px">${es?'Tu vida digital, <em>en equilibrio</em>.':'Your digital life, <em>in balance</em>.'}</h1>
+      <p class="lead">${es?'Cinco módulos interactivos para usar la tecnología a tu favor: bienestar digital, gestión del tiempo, hábitos saludables, ciberseguridad y equilibrio mental y social.':'Five interactive modules to make technology work for you: digital well-being, time management, healthy habits, cybersecurity and mental and social balance.'}</p>
+      <div class="cta"><a class="btn" href="#/s/1-1">${t(UI.start)} →</a><a class="btn line" href="#/creditos">${t(UI.credits)}</a></div>
+      <p class="mini" style="margin-top:16px">${t(UI.progress)}: <b>${d.length}/10</b> ${t(UI.sections)}</p>
+    </div>
+    <div class="art">${art('home','#2a9d8f')}</div>
+  </section>
+  <section class="card mood">
+    <span class="badge">${t(UI.activity)}</span>
+    <h2 style="margin-top:10px">${es?'¿Cómo te sientes hoy con tu uso de la tecnología?':'How do you feel about your technology use today?'}</h2>
+    <p class="hint">${es?'Elige la opción que más se parezca a ti y te recomendaremos por dónde empezar.':'Choose the option closest to you and we will recommend where to start.'}</p>
+    <div id="w-mood">${W.mood.html()}</div>
+  </section>
+  <h2>${es?'Módulos':'Modules'}</h2>
+  <p class="hint">${es?'Cada módulo tiene dos secciones con información, una actividad interactiva y fuentes verificadas. Puedes cambiar entre español e inglés en cualquier momento con el botón ES / EN.':'Each module has two sections with information, an interactive activity and verified sources. Switch between Spanish and English at any time with the ES / EN button.'}</p>
+  <div class="modgrid">${MODS.map((m,i)=>`<article class="card modcard" style="--mc:var(${m.c})"><span class="num" aria-hidden="true">0${i+1}</span><div class="bar"></div><h3>${m.ic} ${t(m.title)}</h3><p>${t(m.desc)}</p><div class="subs">${PAGES.filter(p=>p.mod===i).map(p=>`<a href="#/s/${p.id}"><span>${p.id.replace('-','.')} · ${t(p.title)}</span>${d.includes(p.id)?`<span class="done-tick">✓</span>`:'<span aria-hidden="true">→</span>'}</a>`).join('')}</div></article>`).join('')}</div>
+  </div>`;
+}
+
+function viewPage(p){
+  setColor(p.mod);const m=MODS[p.mod],i=PAGES.indexOf(p),prev=PAGES[i-1],next=PAGES[i+1],es=state.lang==='es',isDone=done().includes(p.id);
+  return `<div class="wrap page-enter">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="#/">${t(UI.home)}</a> / ${t(UI.module)} ${p.mod+1}: ${t(m.title)}</nav>
+  <section class="phead">
+    <div><div class="eyebrow">${t(UI.module)} ${p.mod+1} · ${es?'Sección':'Section'} ${p.id.replace('-','.')}</div><h1>${t(p.title)}</h1><p class="lead">${t(p.lead)}</p></div>
+    <div class="art">${art(p.art,getComputedStyle(document.documentElement).getPropertyValue(m.c).trim())}</div>
+  </section>
+  <section class="pgrid">
+    <div class="prose">${p.body.map(b=>`<p>${t(b)}</p>`).join('')}</div>
+    <aside>
+      <div class="card keys"><h3>${t(UI.keyIdeas)}</h3><ul>${p.keys.map(k=>`<li>${t(k)}</li>`).join('')}</ul></div>
+      <div class="fact"><div class="eyebrow">${t(UI.didYouKnow)}</div><p>${t(p.fact)}</p><cite>— ${REF_SHORT[p.fact.cite]}</cite></div>
+    </aside>
+  </section>
+  <section class="card activity" id="act">
+    <div class="activity-head"><span class="badge">${t(UI.activity)}</span></div>
+    <h2>${{flips:{es:'Las 4 dimensiones del bienestar digital',en:'The 4 dimensions of digital well-being'},habits:{es:'Autodiagnóstico de hábitos',en:'Habit self-check'},matrix:{es:'Clasifica tus tareas',en:'Sort your tasks'},pomodoro:{es:'Temporizador Pomodoro',en:'Pomodoro timer'},slider:{es:'Calculadora de tiempo en pantalla',en:'Screen-time calculator'},sleep:{es:'Planificador de descanso',en:'Rest planner'},password:{es:'Medidor de contraseñas',en:'Password meter'},phishing:{es:'¿Phishing o legítimo?',en:'Phishing or legitimate?'},quiz:{es:'Cuestionario: redes sociales',en:'Quiz: social media'},challenge:{es:'Reto de desconexión de 7 días',en:'7-day disconnection challenge'}}[p.widget][state.lang]}</h2>
+    <p class="hint">${t(p.hint)}</p>
+    <div id="widget">${W[p.widget].html()}</div>
+  </section>
+  <p class="sources"><b>${t(UI.sources)}:</b> ${p.refs.map(r=>REF_SHORT[r]).join('; ')} · <a href="#/creditos">${t(UI.seeAll)}</a></p>
+  <label class="complete"><input type="checkbox" id="doneChk" ${isDone?'checked':''}> ${t(UI.markDone)}</label>
+  <nav class="pnav" aria-label="${es?'Navegación entre secciones':'Section navigation'}">
+    ${prev?`<a class="card" href="#/s/${prev.id}"><small>← ${t(UI.prev)}</small>${prev.id.replace('-','.')} · ${t(prev.title)}</a>`:`<a class="card" href="#/"><small>← ${t(UI.home)}</small>Digital Balance</a>`}
+    ${next?`<a class="card next" href="#/s/${next.id}"><small>${t(UI.next)} →</small>${next.id.replace('-','.')} · ${t(next.title)}</a>`:`<a class="card next" href="#/creditos"><small>${t(UI.next)} →</small>${t(UI.credits)}</a>`}
+  </nav>
+  </div>`;
+}
+
+function viewCredits(){
+  setColor(1);const es=state.lang==='es';
+  const sorted=Object.keys(REFS);
+  return `<div class="wrap page-enter">
+  <nav class="crumbs"><a href="#/">${t(UI.home)}</a> / ${t(UI.credits)}</nav>
+  <section style="padding:18px 0 26px"><div class="eyebrow">${es?'Créditos':'Credits'}</div><h1 style="margin:10px 0 14px">${t(UI.credits)}</h1><p class="lead">${es?'Fuentes consultadas, recursos utilizados y autoría de este recurso educativo, en norma APA 7.ª edición.':'Sources consulted, resources used and authorship of this educational resource, in APA 7th edition style.'}</p></section>
+  <section class="card activity" style="margin-top:0">
+    <p class="hint" style="margin-top:0">${es?'Despliega cada categoría para ver su contenido.':'Expand each category to see its content.'}</p>
+    <div class="acc"><button aria-expanded="true">${es?'Referencias bibliográficas':'References'} <span>+</span></button><div class="panel">${sorted.map(k=>`<p class="ref">${REFS[k]}</p>`).join('')}</div></div>
+    <div class="acc"><button aria-expanded="false">${es?'Autoría y desarrollo':'Authorship and development'} <span>+</span></button><div class="panel">
+      <p><b>${es?'Desarrollo, diseño y contenidos':'Development, design and content'}:</b> Johan Steven Sánchez Gómez.</p>
+      <p><b>${es?'Curso':'Course'}:</b> ${es?'Aplicaciones Multimedia (213026), Ingeniería Multimedia, Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI), Universidad Nacional Abierta y a Distancia (UNAD)':'Multimedia Applications (213026), Multimedia Engineering, School of Basic Sciences, Technology and Engineering (ECBTI), Universidad Nacional Abierta y a Distancia (UNAD)'}, 2026.</p>
+      <p><b>${es?'Tecnologías':'Technologies'}:</b> HTML5, CSS3, JavaScript.</p>
+    </div></div>
+    <div class="acc"><button aria-expanded="false">${es?'Imágenes, tipografías e inteligencia artificial':'Images, fonts and artificial intelligence'} <span>+</span></button><div class="panel">
+      <p><b>${es?'Ilustraciones':'Illustrations'}:</b> ${es?'todas las ilustraciones son gráficos vectoriales (SVG) originales creados para este recurso. Los íconos emoji son caracteres Unicode estándar.':'all illustrations are original vector graphics (SVG) created for this resource. Emoji icons are standard Unicode characters.'}</p>
+      <p class="ref">Google Fonts. (s.f.). <i>Fraunces</i> [${es?'Tipografía':'Typeface'}; Undercase Type]. SIL Open Font License. <a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">https://fonts.google.com/specimen/Fraunces</a></p>
+      <p class="ref">Google Fonts. (s.f.). <i>DM Sans</i> [${es?'Tipografía':'Typeface'}; Colophon Foundry]. SIL Open Font License. <a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">https://fonts.google.com/specimen/DM+Sans</a></p>
+      <p><b>${es?'Uso de IA':'AI use'}:</b> ${es?'parte del código y de la redacción de los textos se elaboró con apoyo de un modelo de inteligencia artificial. El autor revisó el funcionamiento de la aplicación y verificó la información contra las fuentes citadas.':'part of the code and text drafting was produced with the support of an artificial intelligence model. The author reviewed the application and verified the information against the cited sources.'}</p>
+      <p class="ref">Anthropic. (2026). <i>Claude</i> (${es?'versión':'version'} Opus 5.5) [${es?'Modelo de lenguaje de gran tamaño':'Large language model'}]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></p>
+    </div></div>
+    <div class="acc"><button aria-expanded="false">${es?'Aviso':'Disclaimer'} <span>+</span></button><div class="panel"><p>${es?'Este recurso tiene fines educativos y no reemplaza la orientación de profesionales de la salud. Si sientes que el uso de la tecnología está afectando seriamente tu bienestar, busca apoyo en los servicios de bienestar de tu universidad o con un profesional.':'This resource is for educational purposes and does not replace guidance from health professionals. If you feel technology use is seriously affecting your well-being, seek support from your university’s well-being services or a professional.'}</p><p class="mini">${es?'Los mensajes del módulo de phishing son ejemplos ficticios.':'The messages in the phishing module are fictional examples.'}</p></div></div>
+  </section>
+  <div class="pnav"><a class="card" href="#/s/5-2"><small>← ${t(UI.prev)}</small>5.2 · ${t(PAGES[9].title)}</a><a class="card next" href="#/"><small>${t(UI.home)} →</small>Digital Balance</a></div>
+  </div>`;
+}
+
+function drawer(){
+  const cur=location.hash;
+  return `<button class="close" id="closeMenu" aria-label="${state.lang==='es'?'Cerrar menú':'Close menu'}">×</button><h2>${t(UI.menu)}</h2>
+  <div class="dlinks"><a href="#/">🏠 ${t(UI.home)}</a></div>
+  ${MODS.map((m,i)=>`<div class="dmod"><b><span class="dot" style="background:var(${m.c})"></span>${t(UI.module)} ${i+1} · ${t(m.title)}</b>${PAGES.filter(p=>p.mod===i).map(p=>`<a href="#/s/${p.id}" class="${cur==='#/s/'+p.id?'cur':''}">${p.id.replace('-','.')} ${t(p.title)}</a>`).join('')}</div>`).join('')}
+  <div class="dmod dlinks"><a href="#/creditos">📚 ${t(UI.credits)}</a></div>`;
+}
+
+/* ============ Router ============ */
+function render(){
+  const h=location.hash||'#/',app=$('#app');let html,p=null;
+  if(h.startsWith('#/s/')){p=PAGES.find(x=>x.id===h.slice(4))}
+  if(p)html=viewPage(p);else if(h==='#/creditos')html=viewCredits();else html=viewHome();
+  app.innerHTML=html;
+  document.documentElement.lang=state.lang;
+  document.title=(p?t(p.title)+' · ':h==='#/creditos'?t(UI.credits)+' · ':'')+'Digital Balance';
+  if(p){W[p.widget].init($('#widget'));const c=$('#doneChk');c.onchange=()=>{let d=done();d=c.checked?[...new Set([...d,p.id])]:d.filter(x=>x!==p.id);store.set('done',d)}}
+  else if(h==='#/creditos'){$$('.acc button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'))}
+  else W.mood.init($('#w-mood'));
+  $('#drawer').innerHTML=drawer();$('#closeMenu').onclick=closeMenu;
+  $('#brandSub').textContent=t(UI.sub);$('#menuLbl').textContent=t(UI.menu);$('#footTxt').textContent=t(UI.footer);$('#footCredits').textContent=t(UI.credits);
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===state.lang));
+}
+function openMenu(){document.body.classList.add('menu-open');$('#menuBtn').setAttribute('aria-expanded','true');$('#closeMenu').focus()}
+function closeMenu(){document.body.classList.remove('menu-open');$('#menuBtn').setAttribute('aria-expanded','false')}
+$('#menuBtn').onclick=openMenu;$('#drawerBg').onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$$('.lang button').forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;store.set('lang',state.lang);render()});
+window.addEventListener('hashchange',()=>{closeMenu();clearInterval(pomoTimer);clearInterval(eyeTimer);render();window.scrollTo({top:0,behavior:'instant'});$('#app').focus({preventScroll:true})});
+render();
+</script>
+</body>
+</html>
