@@ -36,6 +36,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.92);bac
 .btn-ghost{background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
 .lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang .globe{display:flex;align-items:center;padding:0 2px 0 10px;color:var(--ink)}
 .lang button{background:none;border:0;padding:7px 12px;font-weight:700;font-size:13px;color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
@@ -56,6 +57,9 @@ body.menu-open .drawer-bg{opacity:1;pointer-events:auto}
 .dmod-t svg{transition:transform .25s}
 .dmod-t[aria-expanded="true"] svg{transform:rotate(180deg)}
 .dsubs{display:none;padding:0 0 8px}
+.dprog{color:var(--muted)}
+.dprog.full{color:#2a9d8f}
+.dtick{color:#2a9d8f;font-weight:700}
 .dmod-t[aria-expanded="true"] ~ .dsubs,.dmod.open .dsubs{display:block;animation:fade .25s}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .dsubs a{display:block;text-decoration:none;padding:7px 0 7px 22px;color:var(--ink2);font-size:15px}
@@ -150,7 +154,8 @@ h3{font-size:20px}
 .flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
 .flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column}
 .flip-f{background:var(--paper);border:1.5px solid var(--line);justify-content:space-between}
-.flip-f .ic{font-size:34px}
+.flip-f .ic{color:var(--mc);line-height:0}
+.flip-bt{font-family:var(--fh);font-size:19px;margin-bottom:8px;display:block}
 .flip-f b{font-family:var(--fh);font-size:20px}
 .flip-f span{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .flip-b{background:var(--mc);color:#fff;transform:rotateY(180deg);font-size:15px;justify-content:center}
@@ -173,6 +178,10 @@ h3{font-size:20px}
 .quad b{display:block;font-size:14px}
 .pomo{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
 .ring{position:relative;width:200px;height:200px}
+.ring.flash{animation:flash .5s ease-in-out 6}
+@keyframes flash{50%{transform:scale(1.06);filter:drop-shadow(0 0 14px rgba(217,142,31,.8))}}
+.pomo-alert{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff4e0;border:1.5px solid #d98e1f;font-size:15px}
+.pomo-alert.show{display:block;animation:fade .3s}
 .ring svg{transform:rotate(-90deg)}
 .ring .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fh);font-size:44px;font-weight:700}
 .ring .time small{font-family:var(--fb);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -255,7 +264,7 @@ footer a{font-weight:700;color:var(--ink)}
       <span>Digital Balance<small id="brandSub"></small></span>
     </a>
     <div class="spacer"></div>
-    <div class="lang" role="group" aria-label="Idioma / Language">
+    <div class="lang" role="group" aria-label="Idioma / Language"><span class="globe" aria-hidden="true" title="Idioma / Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
       <button data-lang="es" aria-pressed="true">ES</button>
       <button data-lang="en" aria-pressed="false">EN</button>
     </div>
@@ -318,9 +327,9 @@ const REFS={
   aao:'American Academy of Ophthalmology. (s.f.). <i>Computers, digital devices and eye strain</i>. <a href="https://www.aao.org/eye-health/tips-prevention/computer-usage" target="_blank" rel="noopener">https://www.aao.org/eye-health/tips-prevention/computer-usage</a>',
   chang:'Chang, A.-M., Aeschbach, D., Duffy, J. F., y Czeisler, C. A. (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. <i>Proceedings of the National Academy of Sciences, 112</i>(4), 1232–1237. <a href="https://doi.org/10.1073/pnas.1418490112" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.1418490112</a>',
   cirillo:'Cirillo, F. (2018). <i>The Pomodoro Technique: The acclaimed time-management system that has transformed how we work</i>. Currency.',
-  cisaPw:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Use strong passwords</i>. <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/use-strong-passwords</a>',
-  cisaMfa:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Turn on multifactor authentication</i>. <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/turn-mfa</a>',
-  cisaPh:'Cybersecurity and Infrastructure Security Agency. (s.f.). <i>Recognize and report phishing</i>. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/recognize-and-report-phishing</a>',
+  cisaPw:'Cybersecurity and Infrastructure Security Agency. (s.f.-c). <i>Use strong passwords</i>. <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/use-strong-passwords</a>',
+  cisaMfa:'Cybersecurity and Infrastructure Security Agency. (s.f.-b). <i>Turn on multifactor authentication</i>. <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/turn-mfa</a>',
+  cisaPh:'Cybersecurity and Infrastructure Security Agency. (s.f.-a). <i>Recognize and report phishing</i>. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world/recognize-and-report-phishing</a>',
   covey:'Covey, S. R. (1989). <i>The 7 habits of highly effective people</i>. Free Press.',
   duhigg:'Duhigg, C. (2012). <i>The power of habit: Why we do what we do in life and business</i>. Random House.',
   gollwitzer:'Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <i>American Psychologist, 54</i>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.54.7.493</a>',
@@ -332,7 +341,7 @@ const REFS={
   watson:'Watson, N. F., Badr, M. S., Belenky, G., Bliwise, D. L., Buxton, O. M., Buysse, D., Dinges, D. F., Gangwisch, J., Grandner, M. A., Kushida, C., Malhotra, R. K., Martin, J. L., Patel, S. R., Quan, S. F., y Tasali, E. (2015). Recommended amount of sleep for a healthy adult: A joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society. <i>Sleep, 38</i>(6), 843–844. <a href="https://doi.org/10.5665/sleep.4716" target="_blank" rel="noopener">https://doi.org/10.5665/sleep.4716</a>',
   who:'World Health Organization. (2020). <i>WHO guidelines on physical activity and sedentary behaviour</i>. <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">https://www.who.int/publications/i/item/9789240015128</a>'
 };
-const REF_SHORT={aao:'American Academy of Ophthalmology (s.f.)',chang:'Chang et al. (2015)',cirillo:'Cirillo (2018)',cisaPw:'CISA (s.f.-a)',cisaMfa:'CISA (s.f.-b)',cisaPh:'CISA (s.f.-c)',covey:'Covey (1989)',duhigg:'Duhigg (2012)',gollwitzer:'Gollwitzer (1999)',nist:'Grassi et al. (2017)',hunt:'Hunt et al. (2018)',mark:'Mark et al. (2008)',steel:'Steel (2007)',ward:'Ward et al. (2017)',watson:'Watson et al. (2015)',who:'World Health Organization (2020)'};
+const REF_SHORT={aao:'American Academy of Ophthalmology (s.f.)',chang:'Chang et al. (2015)',cirillo:'Cirillo (2018)',cisaPw:'CISA (s.f.-c)',cisaMfa:'CISA (s.f.-b)',cisaPh:'CISA (s.f.-a)',covey:'Covey (1989)',duhigg:'Duhigg (2012)',gollwitzer:'Gollwitzer (1999)',nist:'Grassi et al. (2017)',hunt:'Hunt et al. (2018)',mark:'Mark et al. (2008)',steel:'Steel (2007)',ward:'Ward et al. (2017)',watson:'Watson et al. (2015)',who:'World Health Organization (2020)'};
 
 /* ============ Módulos ============ */
 const MODS=[
@@ -543,12 +552,12 @@ const W={};
 /* 1.1 Tarjetas giratorias */
 W.flips={
  data:[
-  {ic:'🎯',t:{es:'Atención',en:'Attention'},b:{es:'Tu capacidad de concentración es limitada. Decide en qué la inviertes y protégela de interrupciones innecesarias.',en:'Your ability to focus is limited. Decide where you invest it and protect it from unnecessary interruptions.'}},
-  {ic:'🧍',t:{es:'Salud física',en:'Physical health'},b:{es:'Postura, descanso visual, sueño y movimiento. El cuerpo también siente las horas frente a la pantalla.',en:'Posture, eye rest, sleep and movement. Your body also feels the hours in front of a screen.'}},
-  {ic:'💬',t:{es:'Relaciones',en:'Relationships'},b:{es:'La tecnología puede acercarte a otros, pero también alejarte de quienes tienes al lado. Busca presencia real.',en:'Technology can bring you closer to others, but also distance you from those next to you. Look for real presence.'}},
-  {ic:'🛡️',t:{es:'Seguridad',en:'Safety'},b:{es:'Proteger tus cuentas, tus datos y tu privacidad también es parte de estar bien en el mundo digital.',en:'Protecting your accounts, data and privacy is also part of being well in the digital world.'}}
+  {ic:'<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M24 24L40 8M34 8h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>',t:{es:'Atención',en:'Attention'},b:{es:'Tu capacidad de concentración es limitada. Decide en qué la inviertes y protégela de interrupciones innecesarias.',en:'Your ability to focus is limited. Decide where you invest it and protect it from unnecessary interruptions.'}},
+  {ic:'<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="9" r="5" fill="currentColor" stroke="none"/><path d="M24 17v14M12 21l12-3 12 3M24 31l-7 12M24 31l7 12"/></svg>',t:{es:'Salud física',en:'Physical health'},b:{es:'Postura, descanso visual, sueño y movimiento. El cuerpo también siente las horas frente a la pantalla.',en:'Posture, eye rest, sleep and movement. Your body also feels the hours in front of a screen.'}},
+  {ic:'<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M6 10h24v15H16l-7 6v-6H6z"/><path d="M34 18h8v15h-3v6l-7-6H20v-4"/></svg>',t:{es:'Relaciones',en:'Relationships'},b:{es:'La tecnología puede acercarte a otros, pero también alejarte de quienes tienes al lado. Busca presencia real.',en:'Technology can bring you closer to others, but also distance you from those next to you. Look for real presence.'}},
+  {ic:'<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5l16 6v11c0 11-7 18-16 21C15 40 8 33 8 22V11z"/><path d="M17 24l5 5 9-10"/></svg>',t:{es:'Seguridad',en:'Safety'},b:{es:'Proteger tus cuentas, tus datos y tu privacidad también es parte de estar bien en el mundo digital.',en:'Protecting your accounts, data and privacy is also part of being well in the digital world.'}}
  ],
- html(){return `<div class="flips">${this.data.map((d,i)=>`<button class="flip" aria-pressed="false" data-i="${i}"><div class="flip-in"><div class="flip-f"><div class="ic" aria-hidden="true">${d.ic}</div><div><b>${t(d.t)}</b><br><span>${state.lang==='es'?'Toca para girar':'Tap to flip'}</span></div></div><div class="flip-b">${t(d.b)}</div></div></button>`).join('')}</div><p class="mini" id="flipCount" style="margin-top:12px"></p>`},
+ html(){return `<div class="flips">${this.data.map((d,i)=>`<button class="flip" aria-pressed="false" data-i="${i}"><div class="flip-in"><div class="flip-f"><div class="ic" aria-hidden="true">${d.ic}</div><div><b>${t(d.t)}</b><br><span>${state.lang==='es'?'Toca para girar':'Tap to flip'}</span></div></div><div class="flip-b"><b class="flip-bt">${t(d.t)}</b>${t(d.b)}</div></div></button>`).join('')}</div><p class="mini" id="flipCount" style="margin-top:12px"></p>`},
  init(root){const upd=()=>{const n=$$('.flip[aria-pressed="true"]',root).length;$('#flipCount',root).textContent=(state.lang==='es'?`Has descubierto ${n} de 4 dimensiones.`:`You have discovered ${n} of 4 dimensions.`)+(n===4?(state.lang==='es'?' ¡Excelente!':' Excellent!'):'')};
   $$('.flip',root).forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()});upd()}
 };
@@ -596,12 +605,18 @@ W.matrix={
 };
 
 /* 2.2 Pomodoro */
+function pomoAlert(root,wasFocus){const es=state.lang==='es';
+ try{const A=window.AudioContext||window.webkitAudioContext;const ctx=new A();[0,.35,.7].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d+.28);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.3)})}catch(e){}
+ const al=$('#pAlert',root);if(al){al.innerHTML=wasFocus?(es?'⏰ <b>¡Terminó tu bloque de concentración!</b> Levántate, estira y toma 5 minutos de descanso.':'⏰ <b>Your focus block is over!</b> Stand up, stretch and take a 5-minute break.'):(es?'⏰ <b>¡Terminó el descanso!</b> Cuando quieras, inicia otro bloque de concentración.':'⏰ <b>Break is over!</b> Start another focus block whenever you are ready.');al.classList.add('show')}
+ const rg=$('.ring',root);if(rg){rg.classList.add('flash');setTimeout(()=>rg.classList.remove('flash'),3000)}
+ const old=document.title;document.title=(es?'⏰ ¡Tiempo! · ':'⏰ Time! · ')+old;const back=()=>{document.title=old;window.removeEventListener('focus',back);document.removeEventListener('click',back)};window.addEventListener('focus',back);document.addEventListener('click',back);
+}
 let pomoTimer=null;
 W.pomodoro={
  html(){const es=state.lang==='es';return `<div class="pomo"><div class="ring"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="#e4dccb" stroke-width="12" fill="none"/><circle id="pRing" cx="100" cy="100" r="88" stroke="var(--mc)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><div class="time"><span id="pTime">25:00</span><small id="pMode">${es?'Concentración':'Focus'}</small></div></div>
  <div><div class="row" style="margin-bottom:14px"><button class="btn alt sm" id="pStart">${es?'Iniciar':'Start'}</button><button class="btn line sm" id="pReset">${es?'Reiniciar':'Reset'}</button></div>
  <div class="row" role="group" aria-label="Modo"><button class="chip" data-m="25" aria-pressed="true">${es?'Concentración 25 min':'Focus 25 min'}</button><button class="chip" data-m="5" aria-pressed="false">${es?'Descanso 5 min':'Break 5 min'}</button><button class="chip" data-m="15" aria-pressed="false">${es?'Descanso largo 15 min':'Long break 15 min'}</button></div>
- <p class="mini" style="margin-top:14px">${es?'Pomodoros completados hoy':'Pomodoros completed today'}: <b id="pCount">0</b> 🍅</p>
+ <div class="pomo-alert" id="pAlert" role="alert"></div><p class="mini" style="margin-top:14px">${es?'Pomodoros completados hoy':'Pomodoros completed today'}: <b id="pCount">0</b> 🍅</p>
  <p class="mini">${es?'Consejo: escribe en un papel la única tarea que harás antes de iniciar.':'Tip: write down the single task you will do before starting.'}</p></div></div>`},
  init(root){const es=state.lang==='es';clearInterval(pomoTimer);let total=25*60,left=total,running=false,mins=25;
   const today=new Date().toDateString();let rec=store.get('pomo',{d:today,n:0});if(rec.d!==today)rec={d:today,n:0};
@@ -609,9 +624,9 @@ W.pomodoro={
   const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;ring.style.strokeDashoffset=552.9*(1-left/total);$('#pCount',root).textContent=rec.n};
   const stop=()=>{clearInterval(pomoTimer);running=false;btn.textContent=es?'Continuar':'Resume'};
   const set=m=>{clearInterval(pomoTimer);running=false;mins=m;total=left=m*60;btn.textContent=es?'Iniciar':'Start';$('#pMode',root).textContent=m===25?(es?'Concentración':'Focus'):(es?'Descanso':'Break');$$('.chip',root).forEach(c=>c.setAttribute('aria-pressed',+c.dataset.m===m));draw()};
-  btn.onclick=()=>{if(running){stop();return}running=true;btn.textContent=es?'Pausar':'Pause';
+  btn.onclick=()=>{if(running){stop();return}running=true;$('#pAlert',root).classList.remove('show');btn.textContent=es?'Pausar':'Pause';
    pomoTimer=setInterval(()=>{if(!document.body.contains(root)){clearInterval(pomoTimer);return}left--;if(left<=0){clearInterval(pomoTimer);running=false;if(mins===25){rec.n++;store.set('pomo',rec)}
-    tm.textContent='00:00';ring.style.strokeDashoffset=552.9;btn.textContent=es?'Iniciar':'Start';$('#pMode',root).textContent=es?'¡Tiempo!':'Time!';$('#pCount',root).textContent=rec.n;left=total;return}draw()},1000)};
+    tm.textContent='00:00';ring.style.strokeDashoffset=552.9;pomoAlert(root,mins===25);btn.textContent=es?'Iniciar':'Start';$('#pMode',root).textContent=es?'¡Tiempo!':'Time!';$('#pCount',root).textContent=rec.n;left=total;return}draw()},1000)};
   $('#pReset',root).onclick=()=>set(mins);$$('.chip',root).forEach(c=>c.onclick=()=>set(+c.dataset.m));draw()}
 };
 
@@ -812,7 +827,7 @@ function viewHome(){
 function viewPage(p){
   setColor(p.mod);const m=MODS[p.mod],i=PAGES.indexOf(p),prev=PAGES[i-1],next=PAGES[i+1],es=state.lang==='es',isDone=done().includes(p.id);
   return `<div class="wrap page-enter">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="#/">${t(UI.home)}</a> / ${t(UI.module)} ${p.mod+1}: ${t(m.title)}</nav>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="#/">${t(UI.home)}</a> / <a href="#/s/${PAGES.find(x=>x.mod===p.mod).id}">${t(UI.module)} ${p.mod+1}: ${t(m.title)}</a> / <span aria-current="page">${t(p.title)}</span></nav>
   <section class="phead">
     <div><div class="eyebrow">${t(UI.module)} ${p.mod+1} · ${es?'Sección':'Section'} ${p.id.replace('-','.')}</div><h1>${t(p.title)}</h1><p class="lead">${t(p.lead)}</p></div>
     <div class="art">${art(p.art,getComputedStyle(document.documentElement).getPropertyValue(m.c).trim())}</div>
@@ -841,7 +856,7 @@ function viewPage(p){
 
 function viewCredits(){
   setColor(1);const es=state.lang==='es';
-  const sorted=Object.keys(REFS);
+  const sorted=['aao','chang','cirillo','cisaPh','cisaMfa','cisaPw','covey','duhigg','gollwitzer','nist','hunt','mark','steel','ward','watson','who'];
   return `<div class="wrap page-enter">
   <nav class="crumbs"><a href="#/">${t(UI.home)}</a> / ${t(UI.credits)}</nav>
   <section style="padding:18px 0 26px"><div class="eyebrow">${es?'Créditos':'Credits'}</div><h1 style="margin:10px 0 14px">${t(UI.credits)}</h1><p class="lead">${es?'Fuentes consultadas, recursos utilizados y autoría de este recurso educativo, en norma APA 7.ª edición.':'Sources consulted, resources used and authorship of this educational resource, in APA 7th edition style.'}</p></section>
@@ -870,7 +885,7 @@ function drawer(){
   const cur=location.hash;
   return `<button class="close" id="closeMenu" aria-label="${state.lang==='es'?'Cerrar menú':'Close menu'}">×</button><h2>${t(UI.menu)}</h2>
   <a class="dhome${(location.hash||'#/')==='#/'?' cur':''}" href="#/">${t(UI.home)}</a>
-  ${MODS.map((m,i)=>{const subs=PAGES.filter(p=>p.mod===i),here=subs.some(p=>cur==='#/s/'+p.id);return `<div class="dmod${here?' open':''}"><div class="dmod-h"><a class="mlink" href="#/s/${subs[0].id}"><span class="dot" style="background:var(${m.c})"></span><span><small>${t(UI.module)} ${i+1}</small>${t(m.title)}</span></a><button class="dmod-t" aria-expanded="${here}" aria-controls="dsub${i}" aria-label="${state.lang==='es'?'Ver secciones de':'Show sections of'} ${t(m.title)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dsubs" id="dsub${i}">${subs.map(p=>`<a href="#/s/${p.id}" class="${cur==='#/s/'+p.id?'cur':''}">${p.id.replace('-','.')} ${t(p.title)}</a>`).join('')}</div></div>`}).join('')}
+  ${MODS.map((m,i)=>{const subs=PAGES.filter(p=>p.mod===i),here=subs.some(p=>cur==='#/s/'+p.id),dn=subs.filter(p=>done().includes(p.id)).length;return `<div class="dmod${here?' open':''}"><div class="dmod-h"><a class="mlink" href="#/s/${subs[0].id}"><span class="dot" style="background:var(${m.c})"></span><span><small>${t(UI.module)} ${i+1} · <span class="dprog${dn===subs.length?' full':''}">${dn}/${subs.length}${dn===subs.length?' ✓':''}</span></small>${t(m.title)}</span></a><button class="dmod-t" aria-expanded="${here}" aria-controls="dsub${i}" aria-label="${state.lang==='es'?'Ver secciones de':'Show sections of'} ${t(m.title)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dsubs" id="dsub${i}">${subs.map(p=>`<a href="#/s/${p.id}" class="${cur==='#/s/'+p.id?'cur':''}">${p.id.replace('-','.')} ${t(p.title)}${done().includes(p.id)?' <span class="dtick">✓</span>':''}</a>`).join('')}</div></div>`}).join('')}
   <a class="dcred${(location.hash||'')==='#/creditos'?' cur':''}" href="#/creditos">${t(UI.credits)}</a>`;
 }
 
@@ -885,11 +900,12 @@ function render(){
   if(p){W[p.widget].init($('#widget'));const c=$('#doneChk');c.onchange=()=>{let d=done();d=c.checked?[...new Set([...d,p.id])]:d.filter(x=>x!==p.id);store.set('done',d)}}
   else if(h==='#/creditos'){$$('.acc button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'))}
   else{W.mood.init($('#w-mood'));startHero()}
-  $('#drawer').innerHTML=drawer();$('#closeMenu').onclick=closeMenu;$$('.dmod-t').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.closest('.dmod').classList.toggle('open',o)});
-  $('#brandSub').textContent=t(UI.sub);$('#menuLbl').textContent=t(UI.menu);$('#footTxt').textContent=t(UI.footer);$('#footCredits').textContent=t(UI.credits);
+  buildDrawer();
+  $('#brandSub').textContent=t(UI.sub);$('#menuLbl').textContent=t(UI.menu);$('#menuBtn').setAttribute('aria-label',t(UI.menu));$('#footTxt').textContent=t(UI.footer);$('#footCredits').textContent=t(UI.credits);
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===state.lang));
 }
-function openMenu(){document.body.classList.add('menu-open');$('#menuBtn').setAttribute('aria-expanded','true');$('#closeMenu').focus()}
+function buildDrawer(){$('#drawer').innerHTML=drawer();$('#closeMenu').onclick=closeMenu;$$('.dmod-t').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.closest('.dmod').classList.toggle('open',o)})}
+function openMenu(){buildDrawer();document.body.classList.add('menu-open');$('#menuBtn').setAttribute('aria-expanded','true');$('#closeMenu').focus()}
 function closeMenu(){document.body.classList.remove('menu-open');$('#menuBtn').setAttribute('aria-expanded','false')}
 $('#menuBtn').onclick=openMenu;$('#drawerBg').onclick=closeMenu;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
