@@ -64,6 +64,9 @@ body.menu-open .drawer-bg{opacity:1;pointer-events:auto}
 .dhome{display:flex;align-items:center;justify-content:center;margin:4px 0 14px;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 16px -8px rgba(20,33,61,.6);transition:transform .15s,background .15s}
 .dhome:hover{transform:translateY(-2px);background:#2a9d8f}
 .dhome.cur{background:#2a9d8f}
+.dcred{display:flex;align-items:center;justify-content:center;margin:14px 0 6px;padding:12px 16px;border-radius:12px;background:rgba(20,33,61,.08);border:1.5px solid rgba(20,33,61,.12);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.02em;transition:transform .15s,background .15s}
+.dcred:hover{transform:translateY(-2px);background:rgba(42,157,143,.16);border-color:rgba(42,157,143,.35)}
+.dcred.cur{background:rgba(42,157,143,.18);border-color:rgba(42,157,143,.4);color:#1f7a6f}
 
 /* Generic */
 main{min-height:70vh}
@@ -231,6 +234,9 @@ footer a{font-weight:700;color:var(--ink)}
 }
 @media (max-width:520px){
   body{font-size:16px}
+  .brand{font-size:17px;gap:8px;white-space:nowrap}
+  .brand .logo{width:38px;height:38px}
+  .lang button{padding:6px 10px}
   .brand small{display:none}
   .top .wrap{gap:8px}
   .btn-ghost .lbl{display:none}
@@ -865,7 +871,7 @@ function drawer(){
   return `<button class="close" id="closeMenu" aria-label="${state.lang==='es'?'Cerrar menú':'Close menu'}">×</button><h2>${t(UI.menu)}</h2>
   <a class="dhome${(location.hash||'#/')==='#/'?' cur':''}" href="#/">${t(UI.home)}</a>
   ${MODS.map((m,i)=>{const subs=PAGES.filter(p=>p.mod===i),here=subs.some(p=>cur==='#/s/'+p.id);return `<div class="dmod${here?' open':''}"><div class="dmod-h"><a class="mlink" href="#/s/${subs[0].id}"><span class="dot" style="background:var(${m.c})"></span><span><small>${t(UI.module)} ${i+1}</small>${t(m.title)}</span></a><button class="dmod-t" aria-expanded="${here}" aria-controls="dsub${i}" aria-label="${state.lang==='es'?'Ver secciones de':'Show sections of'} ${t(m.title)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dsubs" id="dsub${i}">${subs.map(p=>`<a href="#/s/${p.id}" class="${cur==='#/s/'+p.id?'cur':''}">${p.id.replace('-','.')} ${t(p.title)}</a>`).join('')}</div></div>`}).join('')}
-  <div class="dmod dlinks"><a href="#/creditos">📚 ${t(UI.credits)}</a></div>`;
+  <a class="dcred${(location.hash||'')==='#/creditos'?' cur':''}" href="#/creditos">${t(UI.credits)}</a>`;
 }
 
 /* ============ Router ============ */
